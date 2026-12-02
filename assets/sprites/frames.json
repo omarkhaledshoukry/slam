@@ -1,0 +1,490 @@
+{
+  "version": "1.9.0",
+  "frames": {
+    "hands": [
+      "highGuard",
+      "guardShift",
+      "cockBack",
+      "extension",
+      "contact",
+      "hook",
+      "followThrough",
+      "recovery",
+      "block"
+    ],
+    "fighters": [
+      "guard",
+      "weaveLeft",
+      "weaveRight",
+      "windup",
+      "counterpunch",
+      "hitLeft",
+      "hitRight",
+      "tightGuard",
+      "knockout"
+    ],
+    "kickers": [
+      "martialGuard",
+      "weaveLeft",
+      "weaveRight",
+      "kneeChamber",
+      "highKickContact",
+      "hitLeft",
+      "hitRight",
+      "retractGuard",
+      "knockout"
+    ]
+  },
+  "atlases": {
+    "hands": {
+      "file": "hands-hq.webp",
+      "width": 1263,
+      "height": 1246,
+      "columns": 3,
+      "rows": 3,
+      "handedness": "right",
+      "leftHand": "horizontal mirror of verified right-hand poses"
+    },
+    "tony": {
+      "file": "tony-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "roxy": {
+      "file": "roxy-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "caps": {
+      "file": "caps-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "editor": {
+      "file": "editor-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "tony_bruised": {
+      "file": "tony_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "tony_battered": {
+      "file": "tony_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "roxy_bruised": {
+      "file": "roxy_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "roxy_battered": {
+      "file": "roxy_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "caps_bruised": {
+      "file": "caps_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "caps_battered": {
+      "file": "caps_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "editor_bruised": {
+      "file": "editor_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "editor_battered": {
+      "file": "editor_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "rocky": {
+      "file": "rocky-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "rocky_bruised": {
+      "file": "rocky_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "rocky_battered": {
+      "file": "rocky_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3
+    },
+    "brucelee": {
+      "file": "brucelee-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "brucelee_bruised": {
+      "file": "brucelee_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "brucelee_battered": {
+      "file": "brucelee_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "vandam": {
+      "file": "vandam-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "vandam_bruised": {
+      "file": "vandam_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "vandam_battered": {
+      "file": "vandam_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "arnold": {
+      "file": "arnold-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "arnold_bruised": {
+      "file": "arnold_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "arnold_battered": {
+      "file": "arnold_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "bond": {
+      "file": "bond-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "bond_bruised": {
+      "file": "bond_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "bond_battered": {
+      "file": "bond_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "cyrus": {
+      "file": "cyrus-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "cyrus_bruised": {
+      "file": "cyrus_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "cyrus_battered": {
+      "file": "cyrus_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "kim": {
+      "file": "kim-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "kim_bruised": {
+      "file": "kim_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "kim_battered": {
+      "file": "kim_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "machete": {
+      "file": "machete-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "machete_bruised": {
+      "file": "machete_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "machete_battered": {
+      "file": "machete_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "mamba": {
+      "file": "mamba-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "mamba_bruised": {
+      "file": "mamba_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "mamba_battered": {
+      "file": "mamba_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "noris": {
+      "file": "noris-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "noris_bruised": {
+      "file": "noris_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "noris_battered": {
+      "file": "noris_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "seagull": {
+      "file": "seagull-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "seagull_bruised": {
+      "file": "seagull_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "seagull_battered": {
+      "file": "seagull_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "trump": {
+      "file": "trump-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "trump_bruised": {
+      "file": "trump_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "trump_battered": {
+      "file": "trump_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "vergara": {
+      "file": "vergara-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "vergara_bruised": {
+      "file": "vergara_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "vergara_battered": {
+      "file": "vergara_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "wills": {
+      "file": "wills-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "wills_bruised": {
+      "file": "wills_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "wills_battered": {
+      "file": "wills_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "wolf": {
+      "file": "wolf-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "wolf_bruised": {
+      "file": "wolf_bruised-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    },
+    "wolf_battered": {
+      "file": "wolf_battered-hq.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 3,
+      "rows": 3,
+      "framing": "close-up"
+    }
+  }
+}

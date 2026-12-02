@@ -1,0 +1,127 @@
+GRAMMAR SLAM 1.7 — ART DIRECTION AND DAMAGE STATES
+
+HAND ATLAS EDIT
+Retain clean tan-skin black-ink three-tone style, minimal black wrist wrap,
+3x3 transparent layout and the nine animation poses. Correct the anatomy
+of a TRUE RIGHT hand. In PALM-facing high guard the thumb root and thenar
+pad are on the VIEWER RIGHT, index finger near the thumb/right, pinky left.
+The thumb curls inward from its outside-right root across the folded fingers.
+Four curled fingers, one thumb, straight wrist, forearm connected from lower
+right. As the arm rolls into its cross the BACK becomes visible and the
+thumb correctly moves to the opposite/left edge. Frames: guard, guard shift,
+cock-back, rotating extension, back-view contact, hook, overshoot, recovery,
+vertical block. Mirror this verified right arm in code for the left hand.
+No extra fingers, left-handed palm on a right arm, glow, grid or caption.
+
+OPPONENT ATLAS EDITS
+Retain Tony, Roxy, Caps Lock and Editor identities, faces, clothes and the
+same accomplished ink-and-cel comic illustration. Redraw complete missing
+shoulders/arms; do not just add padding around previously clipped silhouettes.
+WIDE landscape 3:2 canvas, exactly 3 columns by 3 rows, each cell also 3:2.
+Complete upper body, head, BOTH shoulder contours, both elbows and fists.
+At least 10% requested clear margin left/right, 5% above hair. No drawing
+may touch a cell's left/right border in any pose. No legs. Lower torso may
+meet the bottom. Head roughly 40-45% cell height. Nine frames: guard,
+left/right weave, windup, foreshortened counterpunch, hit recoils right/left,
+tight guard and backward KO slump. Preserve expressive face/hair movement.
+Transparent alpha outside each character, no background, halo, frame or text.
+Tony: slick black hair, square jaw, stubble, open white rolled-sleeve shirt.
+Roxy: adult fiery redhead, gold hoops, white ruffled blouse, black gloves.
+Caps: muscular aviator-cap bruiser with goggles, olive tank and wristbands.
+Editor: teal mohawk, gold sleeveless vest, black tank and wrist wraps.
+
+All five masters were edited with the built-in image generator. Side-alpha
+bounds were checked across all opponent cells; minimum measured clearance
+is recorded in tests/sprite-bounds.json. The arena assets remain unchanged.
+
+ROUND TWO / LIGHT BRUISING — FOUR ADDITIONAL NINE-POSE SHEETS
+Use each existing fresh atlas as the strict reference. Preserve its exact
+identity, nine poses, scale, cell registration, costumes, hair and ink/cel
+rendering. Add small pink and purple bruises at the cheekbone and temple,
+and scattered light bruises on shoulders and arms. Most skin stays clean.
+No blood, wounds, extra objects or changes to hand anatomy. Export the
+same 1536 x 1024 three-column, three-row layout with transparent alpha.
+Every silhouette stays inside its own cell with clear side gutters.
+
+ROUND THREE / HEAVY BRUISING — FOUR ADDITIONAL NINE-POSE SHEETS
+Use the same fresh atlas and identity. Keep all nine animation poses and
+registration unchanged. Build stronger dark purple under-eye, cheek and
+temple bruising, tired puffy eyes and prominent arm/shoulder bruises while
+preserving recognizable features and readable expressions. No blood.
+Maintain clothing, complete shoulders and hands, clean linework, same
+lighting, and a truly transparent background outside each separate figure.
+
+ROXY REGISTRATION REFINEMENT
+The fresh image is the strict layout/silhouette authority; the damaged
+image supplies only bruising colors. Preserve every hair contour and all
+nine exact positions. Do not expand or shift the bottom-right KO hair into
+the adjacent guard cell. Keep at least 25 requested empty pixels on each
+side of every figure; remove background haze/ghost silhouettes. Both final
+Roxy damage sheets passed the same cell-boundary checks as all others.
+
+ROCKY REWRITE / REFERENCE-BASED ADDITION
+The three following sheets were created with the built-in image generator.
+The supplied boxer is the identity reference; the existing Tony sheet is
+only the game-style and nine-pose layout reference. Prompt set:
+
+ROCKY REWRITE / FRESH
+Use case: style-transfer. Asset type: transparent nine-frame opponent sprite atlas for Grammar Slam. Image 1 is the CHARACTER IDENTITY reference (the supplied shirtless cartoon boxer). Image 2 is the EXACT ART STYLE, framing, proportions, lighting and 3x3 POSE LAYOUT reference (the existing Grammar Slam Tony atlas). Create a NEW fighter in the image-2 game style using image-1 identity: swept-back medium-length wavy dark hair, long distinctive angular face, prominent cheekbones and broad cleft chin, heavy asymmetrical eyelids, serious determined expression, muscular tan bare chest and shoulders, RED boxing gloves with white highlights, blue waistband and gold championship buckle and red/white trunks only if visible at the very bottom. Preserve his recognizable face; do not turn him into Tony or give him Tony's shirt. Match the accomplished thick black ink contours, controlled fine hatching, rich cel shading and clean comic street-brawler finish of image 2; not the simpler flat drawing style of image 1, no pixel art, no 3D. FRESH undamaged state, no bruises, blood or wounds. Exactly 1536 by 1024 landscape with exactly 3 equal columns and 3 equal rows. Each cell is a WIDE 512 by 341 upper-body portrait at consistent size, head about 42 percent of cell height, lower torso at the cell bottom. Complete head, BOTH shoulders, BOTH elbows and both red gloves in every pose. NOTHING may cross a cell side or overlap another cell: request at least 35 pixels transparent left/right gutter and 10 pixels above hair in all cells, even the punch. Nine poses in row-major order MATCH the style reference: 0 forward compact high boxing guard; 1 defensive lean/weave left; 2 weave right; 3 cock back a punch with opposite glove guarding face; 4 strong foreshortened straight glove punch towards the camera with bent rear arm guard; 5 face recoils toward image right from a hit; 6 face recoils toward image left; 7 elbows-in very tight high guard; 8 backward knockout slump with head tipped back and gloves dropping outward. These must be genuinely nine expressive drawn poses of the SAME boxer. TRUE transparent alpha everywhere outside each separate character, absolutely no background, shadows behind him, vignette, grid, captions, numbers, wordmarks, frame borders or watermark. Keep full shoulder contours and side clearance, not clipped.
+
+ROCKY REWRITE / LIGHT BRUISING
+Use case: identity-preserve. Edit this exact transparent Grammar Slam boxer nine-pose sprite atlas to create its next damage-state sheet. STRICTLY LOCK the canvas 1536x1024, 3x3 grid, same nine poses in same order, exact cell registration, head/face identity, hair silhouette, red gloves, blue/gold championship belt, costume, skin tone, lighting, black ink lines, rich cel shading and character size. Do not re-pose, shift, enlarge or crop any figure. Keep complete shoulders, elbows and gloves and at least 25 transparent pixels to both sides within EVERY cell. Preserve his distinctive heavy-lidded asymmetrical face and red gloves. Only change exposed SKIN shading to add the requested fight bruises; preserve existing eye shadows. No blood, wounds, background, opaque matte, drop shadow, text, grid or frame. Alpha zero everywhere outside each of the nine separate characters, no ghost background pixels or cross-cell bleed. LIGHT DAMAGE, after round one: a clear but modest pink-purple cheekbone bruise on the other side from his existing blue eye shadow, small temple bruise, a few light rosy-purple marks on shoulders and upper arms. Most skin remains clean.
+
+ROCKY REWRITE / HEAVY BRUISING
+Use case: identity-preserve. Edit this exact transparent Grammar Slam boxer nine-pose sprite atlas to create its next damage-state sheet. STRICTLY LOCK the canvas 1536x1024, 3x3 grid, same nine poses in same order, exact cell registration, head/face identity, hair silhouette, red gloves, blue/gold championship belt, costume, skin tone, lighting, black ink lines, rich cel shading and character size. Do not re-pose, shift, enlarge or crop any figure. Keep complete shoulders, elbows and gloves and at least 25 transparent pixels to both sides within EVERY cell. Preserve his distinctive heavy-lidded asymmetrical face and red gloves. Only change exposed SKIN shading to add the requested fight bruises; preserve existing eye shadows. No blood, wounds, background, opaque matte, drop shadow, text, grid or frame. Alpha zero everywhere outside each of the nine separate characters, no ghost background pixels or cross-cell bleed. HEAVY DAMAGE, after round two: visibly strong dark purple swelling and bruises around BOTH eyes, purple cheekbones and temple, bruised lower cheek and jaw, and several prominent purple/blue marks on shoulders, upper chest and forearms. His tired determined expression stays recognizable. Clearly more damage than a few small bruises, but no gore.
+
+EXPANDED ROSTER / FOURTEEN CHARACTERS
+Bruce Lee, Van Damme, Terminator, Bond, Cyrus, Kim, Machete, Mamba, Norris,
+Seagal, Trump, Vergara, Willis and Wolf join the original nine opponents.
+The exact per-character fresh and damage prompts are in the downloadable
+source project at assets/sprites/expanded-roster-prompts.json.
+Identity and costume reference: each supplied character illustration.
+Style reference: Grammar Slam's existing Typo Tony atlas.
+Use accomplished thick black ink, controlled hatching, rich cel shading,
+expressive faces and clear silhouettes. Fresh sheets are 1536 x 1024,
+three equal columns and rows. Nine complete standing figures, hair to feet,
+with all silhouettes inside their cells and wide transparent side gutters.
+Guard, weave left, weave right, windup, attack contact, directional hit
+recoils, tight recovery guard, and backward knockout slump.
+Bruce Lee and Van Damme replace windup/contact/recovery with a raised-knee
+chamber, high foreshortened foot kick toward the camera, and leg retraction.
+Both hands defend in their kick poses; retain a complete supporting leg.
+Terminator has a charcoal suit, gold tie, sunglasses/red cyber-eye, complete
+dark trousers and boots. No podium. Cyrus has short blonde hair, white crop
+top, pink shorts and brown work boots. No ball or chain. Kim has a dark high
+ponytail, red dress and red boots. No cannon or wheels. All stand on legs.
+Remove reference guns, blades and handheld props for empty-handed combat.
+
+DAMAGE STATES / SKIN-ONLY REFINEMENT
+Keep exact fresh-sheet identity, pose order, scale and registration. Bruises
+go only on face, neck, hands and visibly bare upper skin. All hair, garments,
+boots, accessories and everything below the waist stay unchanged. Do not
+paint bruises on fabric or recolor a costume. Light damage has small visible
+cheek/temple marks with most skin clean. Heavy damage has pronounced purple
+under-eye, cheekbone, temple and exposed-arm bruises, clearly more than light.
+No blood or open wounds. Preserve each kick and hand position exactly.
+Retain transparent alpha and complete anatomy; no matte, background haze,
+drop shadows, text, grids, cross-cell bleed or clipped side contours.
+
+CLOSE-UP CORRECTION / 1.7 — CURRENT RUNTIME ART
+All 14 added fighters were REDRAWN at the approved Tony portrait scale.
+Each cell is a close head/shoulder/upper-chest illustration. Large faces and
+hands are drawn at that size. No tiny full-body figures, upscaled crops or
+frameCrop zoom. Head/hair requested about42-48% of cell height. Complete
+shoulder, elbow and hand contours stay inside their individual cells.
+Keep at least8 actual clear transparent side pixels, with no matte/haze.
+The same three-by-three pose sequence, identities and costumes are retained.
+Kickers have a knee entering the lower foreground, then a large sole-forward
+foot toward the viewer while both hands defend. Supporting body is off-camera.
+Every new state is a native1536x1024 PNG. Runtime encodings are lossless with
+identical dimensions. No reduced-size atlases are used by the playable game.
+Detailed character briefs, damage prompts and targeted cleanup prompts are
+in expanded-roster-prompts.json. Earlier full-body directions above document
+the superseded1.6 iteration and do not describe the1.7 combat sprites.
+
+
+GRAMMAR SLAM 1.8 - APPROVED LIKENESS REFRESH
+Omar approved the fresh Seagull, Van Damme, Wills and Bond faces on 2 December 2026 (love them continue). Preserve the distinctive original caricature proportions; Tony governs ink/cel style only. Separate round-two and round-three injury illustrations now include anatomical eyelid/cheek swelling, partial eye closure and localized blue-violet/plum bruising, varying by fighter. Exact prompt sets and approval references are in likeness-refresh-prompts.json and assets/likeness-references. All accepted images remain native size with no pixel downsampling.
