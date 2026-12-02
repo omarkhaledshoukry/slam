@@ -1,0 +1,446 @@
+{
+  "version": "1.9.0",
+  "description": "interval is seconds between attack checks; chance is probability 0..1 per check. All windups/recoveries are seconds. No checks happen between rounds.",
+  "camera": {
+    "foregroundZoom": 0.055,
+    "backgroundZoom": 0.025,
+    "parallaxX": 17,
+    "parallaxY": 7
+  },
+  "patterns": {
+    "single": [
+      {}
+    ],
+    "double": [
+      {},
+      {
+        "windup": 0.34,
+        "recovery": 0.34
+      }
+    ],
+    "heavy": [
+      {
+        "windup": 0.7,
+        "recovery": 0.45
+      }
+    ],
+    "feint": [
+      {
+        "windup": 0.88,
+        "recovery": 0.34
+      }
+    ],
+    "rush": [
+      {
+        "windup": 0.43
+      },
+      {
+        "windup": 0.32
+      },
+      {
+        "windup": 0.35,
+        "recovery": 0.4
+      }
+    ]
+  },
+  "defaults": {
+    "interval": 2.4,
+    "chance": 0.5,
+    "jitter": 0.12,
+    "grace": 2.4,
+    "windup": [
+      0.4,
+      0.54
+    ],
+    "counterWindup": 0.28,
+    "recovery": 0.28,
+    "patterns": {
+      "single": 70,
+      "double": 30
+    }
+  },
+  "opponents": {
+    "TYPO TONY": {
+      "interval": 2.4,
+      "chance": 0.5,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 70,
+        "double": 30
+      }
+    },
+    "REDLINE ROXY": {
+      "interval": 1.95,
+      "chance": 0.55,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 50,
+        "double": 35,
+        "feint": 15
+      }
+    },
+    "BRUCE LEE": {
+      "interval": 1.55,
+      "chance": 0.68,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 35,
+        "double": 45,
+        "rush": 20
+      }
+    },
+    "BOND": {
+      "interval": 2.4,
+      "chance": 0.62,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 25,
+        "feint": 65,
+        "double": 10
+      }
+    },
+    "CYRUS": {
+      "interval": 1.7,
+      "chance": 0.58,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "double": 60,
+        "rush": 25,
+        "single": 15
+      }
+    },
+    "CAPS LOCK": {
+      "interval": 3.1,
+      "chance": 0.7,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "heavy": 80,
+        "double": 20
+      }
+    },
+    "THE RUN-ON": {
+      "interval": 1.65,
+      "chance": 0.65,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "rush": 75,
+        "double": 25
+      }
+    },
+    "VAN DAMME": {
+      "interval": 2.05,
+      "chance": 0.64,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 30,
+        "feint": 35,
+        "double": 35
+      }
+    },
+    "NORRIS": {
+      "interval": 2.35,
+      "chance": 0.72,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "heavy": 55,
+        "double": 45
+      }
+    },
+    "SEAGAL": {
+      "interval": 2.7,
+      "chance": 0.6,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "feint": 55,
+        "heavy": 45
+      }
+    },
+    "MISS SPELL": {
+      "interval": 1.9,
+      "chance": 0.56,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 35,
+        "feint": 40,
+        "double": 25
+      }
+    },
+    "PAST TENSE": {
+      "interval": 2.8,
+      "chance": 0.67,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "feint": 60,
+        "double": 40
+      }
+    },
+    "KIM": {
+      "interval": 2.05,
+      "chance": 0.59,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 35,
+        "double": 65
+      }
+    },
+    "MAMBA": {
+      "interval": 1.6,
+      "chance": 0.66,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "rush": 35,
+        "double": 50,
+        "feint": 15
+      }
+    },
+    "TRUMP": {
+      "interval": 3.0,
+      "chance": 0.69,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "heavy": 70,
+        "feint": 30
+      }
+    },
+    "VERGARA": {
+      "interval": 1.85,
+      "chance": 0.61,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 20,
+        "double": 50,
+        "rush": 30
+      }
+    },
+    "THE CLAUSE": {
+      "interval": 2.55,
+      "chance": 0.74,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "feint": 40,
+        "heavy": 45,
+        "double": 15
+      }
+    },
+    "ROCKY REWRITE": {
+      "interval": 1.75,
+      "chance": 0.7,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "double": 65,
+        "heavy": 35
+      }
+    },
+    "TERMINATOR": {
+      "interval": 2.0,
+      "chance": 0.85,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "heavy": 55,
+        "double": 30,
+        "rush": 15
+      }
+    },
+    "MACHETE": {
+      "interval": 2.35,
+      "chance": 0.73,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "heavy": 50,
+        "feint": 30,
+        "double": 20
+      }
+    },
+    "WILLIS": {
+      "interval": 1.8,
+      "chance": 0.72,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "double": 40,
+        "feint": 35,
+        "rush": 25
+      }
+    },
+    "WOLF": {
+      "interval": 1.45,
+      "chance": 0.67,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "rush": 55,
+        "double": 45
+      }
+    },
+    "THE EDITOR": {
+      "interval": 1.6,
+      "chance": 0.78,
+      "jitter": 0.12,
+      "grace": 2.4,
+      "windup": [
+        0.4,
+        0.54
+      ],
+      "counterWindup": 0.28,
+      "recovery": 0.28,
+      "patterns": {
+        "single": 10,
+        "double": 35,
+        "feint": 30,
+        "rush": 25
+      }
+    }
+  }
+}

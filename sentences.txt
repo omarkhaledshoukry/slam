@@ -1,0 +1,90 @@
+# GRAMMAR SLAM — sentence pack v1
+# UTF-8. One one-liner per line. Lines beginning with # are comments.
+# Annotate an editable word as {correct|wrong~anotherWrong|short explanation}.
+# Correct and wrong forms must each be ONE word. Keep punctuation outside braces.
+# Each sentence needs at least one annotation. The game randomly corrupts
+# one or more annotated words, leaving the others correct. At least one error
+# appears in every line. BOTH blocks and fixes; LEFT or RIGHT confirms a correct word and advances.
+# After editing, use MENU > SOURCE & SENTENCES > IMPORT SENTENCES.
+#
+{You're|Your~Youre|You're means you are.} not ready for me.
+{Your|You're|Your shows possession.} last excuse just met its match.
+{Their|There~They're|Their shows possession.} best fighter is my warm-up.
+{They're|Their~There|They're means they are.} about {to|too~two|To introduces the verb learn.} learn some manners.
+{There|Their~They're|There refers to a place.} is no easy way out.
+This city {belongs|belong|A singular subject takes belongs.} to the fearless.
+My fists {have|has|The plural subject fists takes have.} {excellent|excellently|An adjective describes the noun timing.} timing.
+The only thing you {lose|loose|Lose means fail to keep; loose means not tight.} is hope.
+I am {too|to~two|Too means more than enough here.} stubborn to fall.
+I came here {to|too~two|To introduces the verb win.} win.
+{It's|Its|It's means it is.} time to settle the score.
+This city knows {its|it's|Its is the possessive form of it.} champion.
+You {were|was|The subject you takes were.} warned about me.
+I {was|were|The singular subject I takes was.} born for this round.
+We {are|is~am|The plural subject we takes are.} the last ones standing.
+He {doesn't|don't|The singular subject he takes doesn't.} stand a chance.
+They {don't|doesn't|The plural subject they takes don't.} make them like me.
+She {has|have|The singular subject she takes has.} thunder in {her|she|Her is the possessive form before hands.} hands.
+Every punch {counts|count|Every punch is singular, so use counts.} in this city.
+These streets {remember|remembers|The plural subject streets takes remember.} my name.
+I hit {harder|hardest|Than introduces a comparison between two things.} than your excuses.
+I move {faster|fastest|Than calls for the comparative faster.} than {your|you're|Your shows possession.} shadow.
+You picked the {wrong|wrongly|An adjective describes the noun opponent.} opponent.
+I fight {well|good|Use the adverb well to describe fight.} under pressure.
+My aim is {better|best|Than calls for the comparative better.} than your plan.
+{Who's|Whose|Who's means who is.} next in line?
+{Whose|Who's|Whose asks about possession.} bright idea was this?
+You {should|shoulds|A modal verb does not take an s ending.} have stayed home.
+I have {seen|saw|After have, use the past participle seen.} tougher mornings.
+You {have|has|The subject you takes have.} {chosen|chose|After have, use the past participle chosen.} the wrong street.
+I have {written|wrote|After have, use the past participle written.} your final warning.
+You have {broken|broke|After have, use the past participle broken.} the wrong rule.
+I {fought|fighted|The past tense of fight is fought.} my way here.
+I {came|comed|The past tense of come is came.} back for the crown.
+Yesterday I {won|winned|The past tense of win is won.} without breaking a sweat.
+You {threw|throwed|The past tense of throw is threw.} away your last chance.
+I have {beaten|beat|After have, use the past participle beaten.} every challenger here.
+Nobody {gets|get|The singular subject nobody takes gets.} past these hands.
+Everyone {knows|know|The singular subject everyone takes knows.} how this ends.
+Each of these fighters {needs|need|The subject each is singular.} a better plan.
+One of us {is|are|The subject one is singular.} leaving with the crown.
+The champion {is|are|The singular subject champion takes is.} waiting for a challenger.
+Both of my fists {are|is|The plural subject both fists takes are.} in agreement.
+Neither punch {misses|miss|The singular subject neither punch takes misses.} its mark.
+A champion {never|nevers|The adverb never does not take an s.} begs for mercy.
+I need {fewer|less|Fewer is used with countable plural nouns like words.} words and more action.
+You have {less|fewer|Less is used with an uncountable noun like time.} time than you think.
+I am {an|a|Use an before the vowel sound in unstoppable.} {unstoppable|unstoppably|An adjective describes the noun force.} force.
+You picked {a|an|Use a before the consonant sound in bad.} bad night to boast.
+I play by my {own|owns|Own is an adjective here, so it has no plural ending.} rules.
+That belt {belongs|belong|The singular subject belt takes belongs.} to me.
+These {are|is|These refers to more than one thing.} my kind of odds.
+This {is|are|This refers to one thing.} where excuses end.
+Those {were|was|The plural subject those takes were.} your last brave words.
+I {know|knows|The subject I takes know.} how your story ends.
+She {hits|hit|The singular subject she takes hits in the present tense.} harder than the headlines.
+The referee {watches|watch|The singular subject referee takes watches.} every move.
+My {patience|patients|Patience means the ability to wait calmly.} has a short fuse.
+I will {accept|except|Accept means receive or agree to.} your challenge.
+Everyone {except|accept|Except means excluding.} you saw that coming.
+Meet me {here|hear|Here refers to a place.} after sunset.
+Can you {hear|here|Hear means perceive sound.} the crowd now?
+I {knew|new|Knew is the past tense of know.} you would fold.
+This is a {new|knew|New describes something recent or different.} kind of trouble.
+I will {break|brake|Break means damage or overcome; brake means slow down.} your winning streak.
+My victory is {certain|certainly|Use an adjective after is to describe victory.}.
+My hands {speak|speaks|The plural subject hands takes speak.} fluent thunder.
+The last laugh {belongs|belong|The singular subject laugh takes belongs.} to me.
+You can {run|ran|After the modal can, use the base form run.} from the bell.
+I will {stand|stood|After will, use the base form stand.} my ground.
+You must {earn|earned|After must, use the base form earn.} that crown.
+She can {fight|fights|After can, use the base form fight.} all night.
+My {victory|victories|The verb is requires the singular noun victory here.} is already in the papers.
+The {streets|street|The plural verb are needs a plural subject here.} are mine tonight.
+Your excuses {have|has|The plural subject excuses takes have.} {terrible|terribly|An adjective describes the noun footwork.} footwork.
+I am {ready|readily|An adjective follows am to describe the subject.} for the final round.
+I will finish this {quickly|quick|Use an adverb to describe the verb finish.}.
+You {owe|owes|The subject you takes owe.} this city an apology.
+I am coming for {your|you're|Your shows possession of the title.} title.
+{You're|Your|You're means you are.} fighting on borrowed time.
+The final word {is|are|The singular subject word takes is.} {mine|my|Mine is a possessive pronoun that can stand alone.}.

@@ -1,0 +1,18 @@
+{
+  "version": "1.9.0",
+  "edition": "separate-assets",
+  "htmlBytes": 139637,
+  "imageFiles": 62,
+  "sprites": 58,
+  "backgrounds": 4,
+  "relativeImageReferences": "passed",
+  "embeddedArtworkImages": 0,
+  "fullResolutionImageDimensions": "passed",
+  "allImageBytesMatchPublished19": "passed",
+  "gameSourceUnchanged": "passed",
+  "optionalServerSyntax": "passed",
+  "compiledJavaScript": "passed",
+  "startupWithSeparateAssets": "passed in DOM harness",
+  "rightFixLeftAdvance": "passed",
+  "defensiveGuardLeavesWordUnchanged": "passed"
+}

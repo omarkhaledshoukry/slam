@@ -1,0 +1,318 @@
+{
+  "version": "1.9.0",
+  "edition": "separate-assets",
+  "imageCount": 62,
+  "artwork": "identical full-resolution lossless assets",
+  "files": [
+    {
+      "path": "assets/sprites/hands-hq.webp",
+      "bytes": 713054,
+      "sha256": "3869aba50710f1deee847fd8c1c11a55a10bc6cf99c6ae7c32fbe7f52cfd46c4"
+    },
+    {
+      "path": "assets/sprites/tony-hq.webp",
+      "bytes": 1106788,
+      "sha256": "c1904142802e1710186804c907ad7ee956b236042bc66ebb8ced89ddd7ff4c50"
+    },
+    {
+      "path": "assets/sprites/roxy-hq.webp",
+      "bytes": 1723378,
+      "sha256": "e87fdcc194285b18b6dd3ee0d058b878856992bd40005d84960ec51821f5a228"
+    },
+    {
+      "path": "assets/sprites/caps-hq.webp",
+      "bytes": 1507062,
+      "sha256": "ff1bc7509fff43125a6a12b01596ef2faaa1c8880eedee0fd147d3457ab3895c"
+    },
+    {
+      "path": "assets/sprites/editor-hq.webp",
+      "bytes": 1302564,
+      "sha256": "b323d43c221f03041cdb502ed782a4ee87c336020288415d4031628cbe83c645"
+    },
+    {
+      "path": "assets/sprites/tony_bruised-hq.webp",
+      "bytes": 1151738,
+      "sha256": "22f61827191eb4194a9ab7cdcb11229cb0a808c2a54640bea9e386e936933276"
+    },
+    {
+      "path": "assets/sprites/tony_battered-hq.webp",
+      "bytes": 1262332,
+      "sha256": "0f2e6304895b8018de3ea927f2598caa0cac277f163f2d1f61e1dbb05f7b640a"
+    },
+    {
+      "path": "assets/sprites/roxy_bruised-hq.webp",
+      "bytes": 1700918,
+      "sha256": "fee9c90470bdf7ef71f54d056d2caf7a8dc02feee091292af6debdda5f4881f2"
+    },
+    {
+      "path": "assets/sprites/roxy_battered-hq.webp",
+      "bytes": 1767656,
+      "sha256": "cf4f8d5169a18a464adc4d9511715825cabaad1a461eaca115e62805321ecfcd"
+    },
+    {
+      "path": "assets/sprites/caps_bruised-hq.webp",
+      "bytes": 1446136,
+      "sha256": "f63886557a5872b1a9b8a62a63e9ac2b4a3c12646b9f5b5a370833939dad9f39"
+    },
+    {
+      "path": "assets/sprites/caps_battered-hq.webp",
+      "bytes": 1493614,
+      "sha256": "ba1966d85b0bdcce6205b81ecfd12f0bdb15c252679175ff8f656e0e9a5b6ab5"
+    },
+    {
+      "path": "assets/sprites/editor_bruised-hq.webp",
+      "bytes": 1270740,
+      "sha256": "ce5d821d811363c9a3127bf592b6f9be2fb72051a98f2f9b0c85525fe1dc2ee5"
+    },
+    {
+      "path": "assets/sprites/editor_battered-hq.webp",
+      "bytes": 1345402,
+      "sha256": "036d261106de77bdfa039ebec24f83d7efac20b12ec08b2d4f48f6184bfb1c2f"
+    },
+    {
+      "path": "assets/sprites/rocky-hq.webp",
+      "bytes": 1239438,
+      "sha256": "06369b1d5dfc6deffab3748ca9e0cc0d2f18668e1c2aefd4f2d51751531d65a9"
+    },
+    {
+      "path": "assets/sprites/rocky_bruised-hq.webp",
+      "bytes": 1096144,
+      "sha256": "168701881e593e40f32f8d5900647b950b8667ad39306e14ebbeb0520975f77a"
+    },
+    {
+      "path": "assets/sprites/rocky_battered-hq.webp",
+      "bytes": 1144108,
+      "sha256": "6dc5bafc4a3914d4a6d9cdbc757ea6fb9567cd73f7dd97b5a0edde2e63b8d557"
+    },
+    {
+      "path": "assets/sprites/brucelee-hq.webp",
+      "bytes": 1562914,
+      "sha256": "c7ff15645285b13194141f5a6d9152ac12d796cac8fc0f95b68eed4e9e762510"
+    },
+    {
+      "path": "assets/sprites/brucelee_bruised-hq.webp",
+      "bytes": 1470030,
+      "sha256": "b1c5fc58d84204eaf65dc753600d426c54c2888d049e9a51b091d6a71b1b3fef"
+    },
+    {
+      "path": "assets/sprites/brucelee_battered-hq.webp",
+      "bytes": 1483154,
+      "sha256": "1c228923d72b468d1e813c450d2c12baf6f4f35af6d57e203ad4667cd7b4e063"
+    },
+    {
+      "path": "assets/sprites/vandam-hq.webp",
+      "bytes": 1097000,
+      "sha256": "502cd255b02ac370710df15b71a5a38e347cbb4944763be85aaffed9f72187dd"
+    },
+    {
+      "path": "assets/sprites/vandam_bruised-hq.webp",
+      "bytes": 1134130,
+      "sha256": "d1f43d02ff52596fd21e8f7381b7a3fef8c17cb0952945e7b21abfb42721239a"
+    },
+    {
+      "path": "assets/sprites/vandam_battered-hq.webp",
+      "bytes": 1226850,
+      "sha256": "a502edf36a439b303ed871b55aa8b307eab789f4926919f383b18249d6b361c2"
+    },
+    {
+      "path": "assets/sprites/arnold-hq.webp",
+      "bytes": 1615844,
+      "sha256": "d2d0ee8e57941dfad08d1b561ffb01925c2259f2ed4914f66792fdffcb44d61d"
+    },
+    {
+      "path": "assets/sprites/arnold_bruised-hq.webp",
+      "bytes": 1178478,
+      "sha256": "5536be60bd29daf8b7aa49ccc017e394f04dc5fb6e3477b7ec7c7287883cf080"
+    },
+    {
+      "path": "assets/sprites/arnold_battered-hq.webp",
+      "bytes": 1223036,
+      "sha256": "e66e1cb1dc59ce65ef93ab3ff0aad9e0b67337174b4028be97082d7ab0067cc0"
+    },
+    {
+      "path": "assets/sprites/bond-hq.webp",
+      "bytes": 1216890,
+      "sha256": "e24ea62aa789be6206203cfcec229b2d43e0e1ae717bf6c66452ff509565a6c2"
+    },
+    {
+      "path": "assets/sprites/bond_bruised-hq.webp",
+      "bytes": 1296482,
+      "sha256": "25506df62b5ad75a0251fcf264374c458c7e3bee193ea250a251affc3bfb8c88"
+    },
+    {
+      "path": "assets/sprites/bond_battered-hq.webp",
+      "bytes": 1298764,
+      "sha256": "ab378de392396d270791af11880f5b68d16a8745e3df1d5e977a6d7fb2f2d07a"
+    },
+    {
+      "path": "assets/sprites/cyrus-hq.webp",
+      "bytes": 1294396,
+      "sha256": "5b15f7c71d1b5cd8baf5dfac87b4d5ee392a71f7e074cdb2ea8f0f0e815790d0"
+    },
+    {
+      "path": "assets/sprites/cyrus_bruised-hq.webp",
+      "bytes": 1264408,
+      "sha256": "489ab343c017d5d418e3c9875a08b143d57132dca935423db1d81bfa3a68f244"
+    },
+    {
+      "path": "assets/sprites/cyrus_battered-hq.webp",
+      "bytes": 1306578,
+      "sha256": "cf823e5ef073309e03aa7dcd6a4609062a46389e45f1a5f7e2bafc3188897e05"
+    },
+    {
+      "path": "assets/sprites/kim-hq.webp",
+      "bytes": 1418740,
+      "sha256": "805951a723950cdf1119b6b0e8fb6e39921ddce68e84969c38ec36a5ae136d20"
+    },
+    {
+      "path": "assets/sprites/kim_bruised-hq.webp",
+      "bytes": 1309762,
+      "sha256": "a9d90be07e0bc145ee86eb0bff4d92febf436f6c8cec88725a05903a921f7d78"
+    },
+    {
+      "path": "assets/sprites/kim_battered-hq.webp",
+      "bytes": 1349212,
+      "sha256": "376d093bef561b691d0819e2bc51bbbbda802dfef89c51cebf87ca7163f1b2b8"
+    },
+    {
+      "path": "assets/sprites/machete-hq.webp",
+      "bytes": 1623560,
+      "sha256": "152cd555b3d345b3dcebb60cb2d6751f271db6fbfeb0b48a933c4adb2f8775ce"
+    },
+    {
+      "path": "assets/sprites/machete_bruised-hq.webp",
+      "bytes": 1494620,
+      "sha256": "8200e5738cfeffe30926e486b4f0f2278fdddd34cf1697deb6f1c73e0d69e7e0"
+    },
+    {
+      "path": "assets/sprites/machete_battered-hq.webp",
+      "bytes": 1521610,
+      "sha256": "903dd1c9b2cf725b97d2d252e5472edf4a710029388db97cdbb0a80d9581ac54"
+    },
+    {
+      "path": "assets/sprites/mamba-hq.webp",
+      "bytes": 1387058,
+      "sha256": "f543ec7217860f4e72dcb4141aaaa9f4b83bb397508e1916791867e4f2933c74"
+    },
+    {
+      "path": "assets/sprites/mamba_bruised-hq.webp",
+      "bytes": 1299260,
+      "sha256": "f97f5f769dff126197d2cf6b9592f9a54bc623554de5398e665959d2b9ca092a"
+    },
+    {
+      "path": "assets/sprites/mamba_battered-hq.webp",
+      "bytes": 1314200,
+      "sha256": "4e69798dee9f528f13f47e5e9be6726f5a95883227b5939eb1fe85ee639a5fd6"
+    },
+    {
+      "path": "assets/sprites/noris-hq.webp",
+      "bytes": 1614064,
+      "sha256": "378b04ef6895747ca43f93206e838e660ea2ddb0b7adaa6be7758d29adab42c7"
+    },
+    {
+      "path": "assets/sprites/noris_bruised-hq.webp",
+      "bytes": 1502118,
+      "sha256": "f630f42aa2095d9b33ba02320d14abb0321f121f5774184266fb89c5ec57827e"
+    },
+    {
+      "path": "assets/sprites/noris_battered-hq.webp",
+      "bytes": 1567578,
+      "sha256": "ecf334590abd63713f84fb1808c4f915f303de493b771a2f7855da5a8af3526c"
+    },
+    {
+      "path": "assets/sprites/seagull-hq.webp",
+      "bytes": 1047074,
+      "sha256": "9896f4b98a6ca4e3a42aa49fb6adce8535449467d95ef97e42cf4341ac27c002"
+    },
+    {
+      "path": "assets/sprites/seagull_bruised-hq.webp",
+      "bytes": 1087396,
+      "sha256": "86b1e3639bdc87c3022ea619a7561bbb18514d7a687e9e881afab2371ddd0a1b"
+    },
+    {
+      "path": "assets/sprites/seagull_battered-hq.webp",
+      "bytes": 1186926,
+      "sha256": "cfe7446596f98bc8c305f9aaad0dece06bbda7a7af5ba44452c953782a5c417c"
+    },
+    {
+      "path": "assets/sprites/trump-hq.webp",
+      "bytes": 1485020,
+      "sha256": "c2e589836eeb4762c7a5ee39251bc9ad10a97da2236f275eeac3d304a9fd8a1c"
+    },
+    {
+      "path": "assets/sprites/trump_bruised-hq.webp",
+      "bytes": 1521482,
+      "sha256": "04c9bb5a9880fea6a12db02db5a292ee1fd038def79f5d915d92fd658a9e8b8f"
+    },
+    {
+      "path": "assets/sprites/trump_battered-hq.webp",
+      "bytes": 1538368,
+      "sha256": "8d1b8282fe50562d52e57885aed76a44bfbdd9801b66c836bbc59768a39bf45c"
+    },
+    {
+      "path": "assets/sprites/vergara-hq.webp",
+      "bytes": 1472012,
+      "sha256": "fde181a9e06049d1e6a7c7e14b81ae6f7afbb8061fb4a018b0cc3c0b300dde94"
+    },
+    {
+      "path": "assets/sprites/vergara_bruised-hq.webp",
+      "bytes": 1340158,
+      "sha256": "30bb270b925ed366bcf80be40348d6875c391ff18890a9dbf47f983977f3db34"
+    },
+    {
+      "path": "assets/sprites/vergara_battered-hq.webp",
+      "bytes": 1400896,
+      "sha256": "a0ca48359ad2f6cd6dbd19d07e6d636cd6f75eb20b5cffd8a25b2cdc55d6dd50"
+    },
+    {
+      "path": "assets/sprites/wills-hq.webp",
+      "bytes": 1194938,
+      "sha256": "2e6cbe7badbde7faa9020adc7c8925d5c22756aa4cb3eff1198d28f09ab49068"
+    },
+    {
+      "path": "assets/sprites/wills_bruised-hq.webp",
+      "bytes": 1188420,
+      "sha256": "9ff95f9cf1195a98eee74cd30bec96294afbfbb364edd68733ccb41cfe8815fe"
+    },
+    {
+      "path": "assets/sprites/wills_battered-hq.webp",
+      "bytes": 1216584,
+      "sha256": "fa60e233335b2389d673c82d66076667b91ee6d3d62c6125a5dae35f6a2bd9e2"
+    },
+    {
+      "path": "assets/sprites/wolf-hq.webp",
+      "bytes": 1587822,
+      "sha256": "3e682eb2325fa693ea5e4d89054158c28d106a4016816954f45bd85e9ec5b57e"
+    },
+    {
+      "path": "assets/sprites/wolf_bruised-hq.webp",
+      "bytes": 1409262,
+      "sha256": "82ae022320cdb443db55b6f0f7bcf1637be53166a2c028901522cf07bed9cb18"
+    },
+    {
+      "path": "assets/sprites/wolf_battered-hq.webp",
+      "bytes": 1491920,
+      "sha256": "b9325793b629a6a500b08b8f0edf6033854e2c38f4c539c31694b94df63d3c7e"
+    },
+    {
+      "path": "assets/station-hq.webp",
+      "bytes": 1927006,
+      "sha256": "13434c5466fae79943b4cf460c1401f83c9c91b1260a034f3f1c4913acb66dda"
+    },
+    {
+      "path": "assets/rooftops-hq.webp",
+      "bytes": 1797632,
+      "sha256": "71e60506c2f148a9eea2da825098a56796178b8af795b813f6e8ec4d1c97df63"
+    },
+    {
+      "path": "assets/warehouse-hq.webp",
+      "bytes": 1855806,
+      "sha256": "c9d68b7bfbcba410acd4b31a6bfaa462c82b3a06d52e3da73ca62e93840d0ed9"
+    },
+    {
+      "path": "assets/inkside-alley-hq.webp",
+      "bytes": 145412,
+      "sha256": "8bfd889af73deaab7235715222e60d525f74db85203b0647b205bbf6b78f46ca"
+    }
+  ]
+}

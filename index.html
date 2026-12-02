@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en" data-grammar-slam="standalone"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Grammar Slam</title><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b101d;display:grid;place-items:center}#gs{max-width:calc(100dvh * 16 / 9);max-height:100dvh}</style></head><body><style id="gs-style">
+#gs, #gs *{box-sizing:border-box}
+#gs{--ink:#101522;--cream:#f9e8c8;--yellow:#ffc963;--red:#f1655c;--mint:#87e0c5;position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);color:var(--cream);overflow:hidden;font-family:Arial,Helvetica,sans-serif;container-type:inline-size;isolation:isolate;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#gs button,#gs select,#gs input{font:inherit}#gs button{cursor:pointer;color:inherit;touch-action:manipulation}#gs button:focus-visible,#gs input:focus-visible{outline:3px solid #a1f3df;outline-offset:4px}
+#gs [hidden]{display:none!important}
+#gs .gs-world,#gs .gs-effects,#gs .gs-hitzones,#gs .gs-vignette,#gs .gs-flash,#gs .gs-noise{position:absolute;inset:0;width:100%;height:100%}
+#gs .gs-world{overflow:visible;z-index:0;will-change:transform}
+#gs .gs-vignette{pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 48%,transparent 30%,#090e1a99 100%)}
+#gs .gs-noise{pointer-events:none;z-index:1;opacity:.11;background-image:radial-gradient(#060f1c 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:multiply}
+#gs .gs-flash{pointer-events:none;z-index:14;opacity:0;background:#fff3cd}
+#gs .gs-effects{pointer-events:none;z-index:13}
+#gs .gs-hitzones{display:flex;z-index:4}
+#gs .gs-hit{position:relative;flex:1;width:50%;border:0;background:transparent;padding:0;color:var(--cream);touch-action:none;overflow:hidden}
+#gs .gs-hit:active{background:#ffffff04}
+#gs .gs-hit .gs-keycard{position:absolute;bottom:3.5%;display:flex;align-items:center;gap:1.1cqw;background:#101522e8;box-shadow:4px 5px 0 #080e1977;transform:skewX(-8deg);padding:1.05cqw 1.65cqw;border-left:4px solid var(--red);transition:background .08s,transform .08s}
+#gs #gs-left .gs-keycard{left:6%}#gs #gs-right .gs-keycard{right:6%;border-left:0;border-right:4px solid var(--mint)}
+#gs .gs-keycard>span{transform:skewX(8deg)}
+#gs .gs-keycard .gs-key{font-weight:900;font-size:clamp(12px,1.6cqw,26px);color:var(--red)}
+#gs #gs-right .gs-key{color:var(--mint)}
+#gs .gs-keycard .gs-action{font-family:Impact,'Arial Narrow',sans-serif;font-size:clamp(19px,2.4cqw,39px);letter-spacing:.035em}
+#gs .gs-keycard small{display:block;margin-top:.1em;font:700 clamp(10px,.85cqw,14px) Arial,sans-serif;letter-spacing:.12em;color:#d5c7b3}
+#gs .gs-hit.is-hit .gs-keycard{background:var(--red);transform:skewX(-8deg) translateY(4px)}
+#gs #gs-right.is-hit .gs-keycard{background:#43a797}#gs .gs-hit.is-hit .gs-key{color:#101522!important}
+#gs .gs-hud{position:absolute;inset:3.1% 3.4% auto;z-index:11;display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:start;gap:2.3%;pointer-events:none;filter:drop-shadow(0 2px 0 #0b101bcc)}
+#gs .gs-wordmark{font:italic 900 clamp(17px,2.5cqw,40px)/.83 Impact,'Arial Narrow',sans-serif;letter-spacing:-.015em;transform:rotate(-3deg);width:fit-content}
+#gs .gs-wordmark span{display:block;color:var(--yellow);font-size:1.4em;text-shadow:2px 2px 0 #d34d54}
+#gs .gs-lives{margin-top:1cqw;display:flex;gap:.42cqw;align-items:center}
+#gs .gs-life{width:1.2cqw;min-width:9px;aspect-ratio:1;background:var(--red);transform:skewX(-10deg);box-shadow:2px 2px 0 #101522;border:1px solid #ffd2a744}
+#gs .gs-life.off{background:#202c3c;border-color:#b5c6c044}
+#gs .gs-opponent{background:#101522e8;padding:.65cqw 1.15cqw .85cqw;transform:skewX(-7deg);border-bottom:3px solid var(--yellow)}
+#gs .gs-opponent>*{transform:skewX(7deg)}
+#gs .gs-location{font:700 clamp(10px,.82cqw,13px) Arial,sans-serif;letter-spacing:.2em;color:#e6b977;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
+#gs .gs-name{font:clamp(19px,2.5cqw,40px)/1.18 Impact,'Arial Narrow',sans-serif;letter-spacing:.035em}
+#gs .gs-enemy-track{height:.55cqw;min-height:4px;background:#3b3541;margin-top:.4cqw;overflow:hidden}
+#gs .gs-enemy-fill{height:100%;width:100%;background:var(--yellow);transform-origin:left;transition:width .13s}
+#gs .gs-scorebox{text-align:right}
+#gs .gs-scorelabel{color:#e2c8a4;font-size:clamp(10px,.85cqw,14px);letter-spacing:.18em;font-weight:700}
+#gs .gs-score{font:clamp(22px,3.3cqw,53px)/1.1 Impact,'Arial Narrow',sans-serif;letter-spacing:.04em}
+#gs .gs-menu-btn{pointer-events:auto;border:0;background:#101522d9;padding:.4em .7em;margin-top:.5cqw;letter-spacing:.11em;font-size:clamp(11px,.85cqw,14px);font-weight:800}
+#gs .gs-sentence-panel{position:absolute;z-index:12;top:18.7%;left:16%;width:68%;background:#101522ec;padding:.65cqw 1.15cqw .9cqw;box-shadow:0 4px 0 #03091666;pointer-events:none;border-top:1px solid #f6d89822}
+#gs .gs-sentence-top{display:flex;justify-content:space-between;align-items:center;font:700 clamp(10px,.77cqw,13px) Arial,sans-serif;letter-spacing:.16em;color:#d4c5b1}
+#gs .gs-wordrow{display:flex;justify-content:center;align-items:center;gap:.48em;flex-wrap:wrap;padding:.65cqw 0 .1cqw;font:700 clamp(18px,2.5cqw,40px)/1.4 Arial,Helvetica,sans-serif;letter-spacing:-.04em}
+#gs .gs-word{position:relative;display:inline-flex;color:#f4e4c9;white-space:nowrap;transition:color .1s;transform-origin:50% 80%}
+#gs .gs-word .gs-letter{display:inline-block;white-space:pre;will-change:transform}
+#gs .gs-word.active{background:var(--yellow);color:#151625;box-shadow:0 .09em 0 #af632f;border-radius:2px;padding:0 .15em;margin:0 -.15em}
+#gs .gs-word.active::after{content:'';position:absolute;left:calc(50% - 4px);bottom:-8px;border:4px solid transparent;border-top-color:var(--yellow)}
+#gs .gs-word.passed{color:#7d8d95}
+#gs .gs-word.passed::before{content:'';position:absolute;left:0;right:0;bottom:.14em;height:2px;background:#82d9ba55}
+#gs .gs-word.fixed.active{background:var(--mint);box-shadow:0 .09em 0 #327c72}
+#gs .gs-word.fixed.active::after{border-top-color:var(--mint)}
+#gs .gs-feedback{position:absolute;z-index:12;top:auto;bottom:16.5%;left:22%;width:56%;text-align:center;font:700 clamp(11px,1.12cqw,18px)/1.35 Arial,sans-serif;pointer-events:none;text-shadow:0 2px 2px #030916;color:var(--yellow);min-height:2em}
+#gs .gs-combo{position:absolute;z-index:11;left:5%;top:43%;pointer-events:none;transform:rotate(-5deg);text-align:center;opacity:0;transition:opacity .12s}
+#gs .gs-combo strong{display:block;color:var(--yellow);font:italic clamp(36px,6cqw,96px)/.8 Impact,'Arial Narrow',sans-serif;text-shadow:3px 4px 0 #101522}
+#gs .gs-combo span{display:block;font:700 clamp(10px,1cqw,16px) Arial,sans-serif;letter-spacing:.2em;margin-top:.7cqw}
+#gs .gs-combo b{display:block;color:var(--mint);font:clamp(15px,2.1cqw,34px) Impact,sans-serif;margin-top:.4cqw}
+#gs .gs-pressure{position:absolute;left:44%;width:12%;bottom:4.5%;height:5px;z-index:11;pointer-events:none;background:#33394a;opacity:0}
+#gs .gs-pressure>div{height:100%;background:var(--yellow);transform-origin:left}
+#gs .gs-pressure-label{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:700 clamp(10px,.8cqw,13px) Arial,sans-serif;letter-spacing:.15em}
+#gs .gs-center-call{position:absolute;inset:43% 0 auto;z-index:16;text-align:center;pointer-events:none;font:italic clamp(42px,10.5cqw,168px)/1 Impact,'Arial Narrow',sans-serif;color:var(--yellow);-webkit-text-stroke:1px #101522;paint-order:stroke;filter:drop-shadow(5px 6px 0 #111523);transform:rotate(-7deg);opacity:0}
+#gs .gs-overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#0a1223b8;backdrop-filter:blur(3px)}
+#gs .gs-home{background:linear-gradient(105deg,#101522fc 0%,#101522fa 48%,#10152200 49%);backdrop-filter:none;justify-content:flex-start}
+#gs .gs-home-inner{width:53%;padding:2.5% 3.7% 2.8%;position:relative}
+#gs .gs-kicker{font:800 clamp(10px,.95cqw,16px) Arial,sans-serif;letter-spacing:.21em;color:var(--mint);margin-bottom:1.3cqw}
+#gs .gs-title{font:italic 900 8.2cqw/.83 Impact,'Arial Narrow',sans-serif;letter-spacing:-.02em;transform:rotate(-4deg);margin:0 0 1.8cqw;text-shadow:4px 5px 0 #0c1020;position:relative}
+#gs .gs-title span{display:block;font-size:1.9em;color:var(--yellow);text-shadow:5px 6px 0 #b54b4f,8px 9px 0 #0d1423;margin-left:-.025em}
+#gs .gs-tagline{font:italic 2.35cqw/1.04 Impact,'Arial Narrow',sans-serif;letter-spacing:.02em;color:var(--cream);margin:.6cqw 0 1.5cqw}
+#gs .gs-tutorial-summary{display:flex;gap:1.4cqw;margin:0 0 1.6cqw}
+#gs .gs-tutorial-summary>div{border-left:3px solid var(--red);padding-left:.75cqw}
+#gs .gs-tutorial-summary>div+div{border-color:var(--mint)}
+#gs .gs-tutorial-summary strong{font:1.55cqw Impact,sans-serif;letter-spacing:.06em;color:var(--red)}
+#gs .gs-tutorial-summary>div+div strong{color:var(--mint)}
+#gs .gs-tutorial-summary small{display:block;font:clamp(10px,.9cqw,14px)/1.3 Arial,sans-serif;margin-top:.3cqw}
+#gs .gs-primary{background:var(--yellow);color:#151725;border:0;border-bottom:5px solid #a56139;padding:.75cqw 1.7cqw;font:italic 2.25cqw Impact,'Arial Narrow',sans-serif;letter-spacing:.045em;transform:skewX(-6deg);box-shadow:5px 6px 0 #060c1877}
+#gs .gs-primary:active{transform:skewX(-6deg) translateY(3px);border-bottom-width:2px}
+#gs .gs-home-foot{font-size:clamp(10px,.8cqw,13px);margin-top:1.1cqw;color:#b6b6b6;letter-spacing:.045em}
+#gs .gs-home-foot b{color:var(--cream)}
+#gs .gs-home-options{display:flex;align-items:center;gap:.35cqw;margin-top:1.1cqw;flex-wrap:wrap}
+#gs .gs-text-btn{border:0;background:#263042;color:#eddaba;padding:.55em .75em;font-size:clamp(10px,.84cqw,14px);font-weight:800;letter-spacing:.03em}
+#gs .gs-home-options .gs-text-btn{background:transparent;border-bottom:1px solid #b6c3b644;padding:.5em .4em}
+#gs .gs-version{position:absolute;bottom:3%;right:3%;font:700 clamp(10px,.8cqw,13px) Arial,sans-serif;letter-spacing:.13em;color:#e9dac7b3;z-index:33;pointer-events:none}
+#gs .gs-card{touch-action:pan-y;width:58%;max-height:92%;overflow:auto;background:#101522;padding:2.6cqw 3.4cqw;border-top:6px solid var(--yellow);box-shadow:9px 10px 0 #060b1766;position:relative}
+#gs .gs-card h2{font:italic 4.4cqw/1 Impact,'Arial Narrow',sans-serif;color:var(--yellow);margin:0 0 1cqw;letter-spacing:.02em}
+#gs .gs-card p{font:clamp(12px,1.15cqw,19px)/1.5 Arial,sans-serif;color:var(--cream);margin:0 0 1.1cqw}
+#gs .gs-card .gs-small{font-size:clamp(11px,.93cqw,15px);color:#b9c8c8}
+#gs .gs-card button{margin:.35cqw .4cqw .35cqw 0}
+#gs .gs-card .gs-close{position:absolute;right:1.2cqw;top:1.1cqw;font-size:clamp(14px,1.5cqw,24px);background:none;border:0;padding:.3em .6em}
+#gs .gs-settings{display:flex;flex-wrap:wrap;gap:.55cqw;margin:1.2cqw 0}
+#gs .gs-help-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5cqw;margin:1.4cqw 0}
+#gs .gs-help-row>div{border-top:3px solid var(--red);padding-top:.8cqw}
+#gs .gs-help-row>div+div{border-color:var(--mint)}
+#gs .gs-help-row strong{font:2cqw Impact,sans-serif;color:var(--red);letter-spacing:.04em}
+#gs .gs-help-row>div+div strong{color:var(--mint)}
+#gs .gs-example{font-weight:800;font-size:1.5cqw;padding:.65cqw 1cqw;background:#263244;display:inline-block;margin:.8cqw 0}
+#gs .gs-example mark{background:var(--yellow);padding:0 .1em;color:#101522}
+#gs .gs-stats{display:flex;gap:2.6cqw;margin:1.3cqw 0 2.1cqw}
+#gs .gs-stats small{display:block;color:#adb8b7;font-size:clamp(11px,.9cqw,15px);letter-spacing:.06em}
+#gs .gs-stats strong{font:3cqw Impact,sans-serif;color:var(--cream)}
+#gs .gs-grade{position:absolute;right:4cqw;top:3.7cqw;font:italic 8cqw/.8 Impact,sans-serif;color:var(--mint);transform:rotate(8deg)}
+#gs .gs-pack-status{display:block;min-height:2.7em;font:clamp(11px,1cqw,16px)/1.4 Arial,sans-serif;margin:.9cqw 0;color:var(--mint)}
+#gs .gs-file{max-width:100%;font-size:clamp(12px,1cqw,16px);padding:.5em 0;color:var(--cream)}
+#gs .gs-rotate{display:none;position:absolute;inset:0;background:#101522f5;z-index:60;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:5%}
+#gs .gs-rotate strong{font:italic 7cqw Impact,sans-serif;color:var(--yellow)}
+#gs .gs-rotate p{font:clamp(12px,2.5cqw,19px)/1.5 Arial,sans-serif}
+#gs .gs-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#gs.gs-reduced .gs-world{will-change:auto}
+@container(max-width:900px){#gs .gs-hud{inset:2.6% 3% auto;grid-template-columns:.85fr 1.8fr 1fr;gap:2%}#gs .gs-name{font-size:2.65cqw}#gs .gs-location{font-size:10px;letter-spacing:.06em}#gs .gs-opponent{padding:.5cqw 1.1cqw .7cqw}#gs .gs-wordrow{gap:.43em;font-size:2.55cqw}#gs .gs-sentence-panel{top:19%;left:12%;width:76%}#gs .gs-feedback{top:auto;bottom:16.5%;left:19%;width:62%;font-size:11px}#gs .gs-sentence-top{font-size:10px;letter-spacing:.06em}#gs .gs-home-inner{padding-top:1.4%;padding-bottom:1.4%}#gs .gs-kicker{margin-bottom:1cqw;font-size:10px;letter-spacing:.12em}#gs .gs-title{margin-bottom:1.5cqw}#gs .gs-tagline{font-size:2.3cqw;margin:.5cqw 0 1.2cqw}#gs .gs-tutorial-summary{margin-bottom:1.2cqw}#gs .gs-tutorial-summary strong{font-size:1.7cqw}#gs .gs-tutorial-summary small{font-size:10px}#gs .gs-home-foot{margin-top:.9cqw}#gs .gs-home-options{margin-top:.6cqw}#gs .gs-home-options .gs-text-btn{font-size:10px;padding:.3em .3em}#gs .gs-card{width:69%;padding:2cqw 3cqw}#gs .gs-card h2{font-size:4.6cqw}#gs .gs-card p{font-size:12px;margin-bottom:.7cqw;line-height:1.35}#gs .gs-card .gs-small{font-size:11px}#gs .gs-help-row{margin:1cqw 0;gap:1.2cqw}#gs .gs-example{margin:.5cqw 0;font-size:1.7cqw}#gs .gs-stats{margin:1cqw 0 1.4cqw}#gs .gs-keycard small{font-size:10px}#gs .gs-keycard .gs-action{font-size:2.7cqw}#gs .gs-pressure-label{font-size:10px}}
+@media(orientation:portrait) and (max-width:800px){#gs .gs-rotate{display:flex}}
+
+#gs .gs-name,#gs .gs-keycard .gs-action,#gs .gs-combo strong,#gs .gs-combo b,#gs .gs-score,#gs .gs-center-call,#gs .gs-primary,#gs .gs-tagline,#gs .gs-card h2,#gs .gs-help-row strong,#gs .gs-stats strong,#gs .gs-grade{font-weight:900}
+
+#gs .gs-combat,#gs .gs-contact-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:center;will-change:transform}#gs .gs-combat{z-index:2}#gs .gs-contact-art{z-index:3;overflow:visible}#gs .gs-primary:disabled{opacity:.7;cursor:wait}#gs.gs-reduced .gs-combat,#gs.gs-reduced .gs-contact-art{will-change:auto}
+
+#gs .gs-block-hint{position:absolute;left:50%;bottom:3.8%;transform:translateX(-50%);z-index:11;pointer-events:none;background:#101522e8;padding:.6cqw 1.4cqw;text-align:center;border-bottom:3px solid var(--mint);opacity:1;transition:background .1s}
+#gs .gs-block-hint b{display:block;font:900 1.4cqw Impact,Arial,sans-serif;letter-spacing:.1em;color:var(--mint)}
+#gs .gs-block-hint span{font:700 clamp(9px,.72cqw,12px) Arial,sans-serif;letter-spacing:.12em}
+#gs:has(.gs-overlay:not([hidden])) .gs-block-hint{display:none}
+#gs.gs-guarding .gs-block-hint{background:#24574e;border-color:#b5ffe6}
+#gs.gs-guarding .gs-keycard{border-color:var(--mint)!important;background:#24574ee8}
+#gs .gs-feedback:not(:empty){background:#101522e8;padding:.45em .7em;border-bottom:2px solid #ffc96377}
+
+#gs .gs-round-row{display:flex;justify-content:space-between;align-items:center;gap:.8cqw;margin-top:.40cqw;font:700 clamp(8px,.64cqw,11px) Arial,sans-serif;letter-spacing:.14em;color:var(--mint)}
+#gs .gs-rounds{display:flex;gap:.28cqw;width:33%}
+#gs .gs-rounds span{display:block;height:.25cqw;min-height:2px;flex:1;background:#46515e}
+#gs .gs-rounds span.active{background:var(--yellow)}
+#gs .gs-rounds span.won{background:var(--mint)}
+
+/* Camera layers share a bottom-centre pivot; all HUD text stays stationary. */
+#gs .gs-combat,#gs .gs-contact-art,#gs .gs-effects{transform-origin:50% 100%;will-change:transform}
+#gs .gs-home-defense{color:#a8ded0;font-size:clamp(.65rem,1.05vw,1rem);font-weight:800;letter-spacing:.1em;margin:.4em 0 1em}
+#gs .gs-attack-cue{position:absolute;z-index:16;left:50%;top:32%;transform:translateX(-50%);border:2px solid #ffcc68;border-radius:4px;padding:.45em .85em;color:#ffe6a4;background:#131522ec;font-weight:900;font-size:clamp(.65rem,1.2vw,1.1rem);letter-spacing:.07em;white-space:nowrap;box-shadow:0 3px 0 #080c14;pointer-events:none;overflow:hidden}
+#gs .gs-attack-cue:after{content:'';position:absolute;left:0;bottom:0;width:100%;height:3px;background:#ff785d;transform-origin:left;transform:scaleX(var(--gs-windup,0))}
+#gs .gs-attack-cue[hidden]{display:none}
+#gs .gs-block-hint b{font-size:clamp(.65rem,1.0vw,1rem)}
+</style>
+
+<div id="gs" aria-label="Grammar Slam first person grammar boxing game">
+<svg id="gs-world" class="gs-world" viewBox="0 0 1600 900" role="img" aria-label="A hand drawn urban fighting arena with a comic book opponent and your raised fists" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="gs-vignette"></div><div class="gs-noise"></div>
+<div id="gs-hitzones" class="gs-hitzones" hidden>
+<button id="gs-left" class="gs-hit" type="button" aria-label="Left punch advances a correct word. Both halves together or Space blocks incoming attacks."><span class="gs-keycard"><span class="gs-key">L</span><span><span class="gs-action">ADVANCE</span><small>LEFT / A · LEFT HALF</small></span></span></button>
+<button id="gs-right" class="gs-hit" type="button" aria-label="Right punch fixes a wrong word. Both halves together or Space blocks incoming attacks."><span class="gs-keycard"><span><span class="gs-action">FIX</span><small>RIGHT / D · RIGHT HALF</small></span><span class="gs-key">R</span></span></button>
+</div>
+<div id="gs-block-hint" class="gs-block-hint" aria-hidden="true"><b>BOTH / SPACE</b><span>BLOCK ATTACK</span></div>
+<div id="gs-hud" class="gs-hud" hidden>
+<div><div class="gs-wordmark">GRAMMAR<span>SLAM</span></div><div id="gs-lives" class="gs-lives" role="img" aria-label="6 health remaining"></div></div>
+<div class="gs-opponent"><div class="gs-location"><span id="gs-location">BACKSTREET</span><span id="gs-bout">BOUT 01 / 23</span></div><div id="gs-name" class="gs-name">TYPO TONY</div><div class="gs-enemy-track" role="meter" aria-label="Opponent round stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="gs-stamina"><div id="gs-enemy-fill" class="gs-enemy-fill"></div></div><div class="gs-round-row"><div id="gs-rounds" class="gs-rounds" role="img" aria-label="Round 1 of 3"><span class="active"></span><span></span><span></span></div><span id="gs-damage">FRESH</span></div></div>
+<div class="gs-scorebox"><div class="gs-scorelabel">SCORE / <span id="gs-mult">×1</span></div><div id="gs-score" class="gs-score">000000</div><button id="gs-menu-btn" class="gs-menu-btn" type="button" aria-label="Pause and open menu">MENU · ESC</button></div>
+</div>
+<div id="gs-sentence-panel" class="gs-sentence-panel" hidden><div class="gs-sentence-top"><span id="gs-line-label">READ IT. MEAN IT.</span><span id="gs-word-count">WORD 01 / 06</span></div><div id="gs-words" class="gs-wordrow" aria-label="Current sentence"></div></div>
+<div id="gs-attack-cue" class="gs-attack-cue" role="status" hidden>PUNCH INCOMING · BOTH / SPACE</div>
+<div id="gs-feedback" class="gs-feedback" aria-live="polite"></div>
+<div id="gs-combo" class="gs-combo"><strong id="gs-combo-n">0</strong><span>HIT STREAK</span><b id="gs-combo-name">CLEAN WORK</b></div>
+<div id="gs-pressure" class="gs-pressure"><div id="gs-pressure-fill"></div></div><div id="gs-pressure-label" class="gs-pressure-label"></div>
+<canvas id="gs-effects" class="gs-effects" aria-hidden="true"></canvas><div id="gs-flash" class="gs-flash"></div>
+<div id="gs-call" class="gs-center-call" aria-hidden="true"></div>
+<div id="gs-home" class="gs-overlay gs-home" role="dialog" aria-modal="true" aria-label="Grammar Slam main menu">
+<div class="gs-home-inner">
+<div class="gs-kicker">A FIRST PERSON WORD BRAWLER</div>
+<h1 class="gs-title">GRAMMAR<span>SLAM</span></h1>
+<div class="gs-tagline">TALK TOUGH.<br>HIT CORRECT.</div>
+<div class="gs-tutorial-summary"><div><strong>LEFT = ADVANCE</strong><small>Correct word? Left punch.</small></div><div><strong>RIGHT = FIX</strong><small>Mistake? Right punch, then left.</small></div></div><p class="gs-home-defense">BOTH / SPACE: BLOCK INCOMING ATTACKS</p>
+<button id="gs-start" class="gs-primary" type="button">ENTER THE STREET</button>
+<div class="gs-home-foot">ARROWS OR A / D &nbsp;·&nbsp; MOBILE: TAP EITHER HALF<br>BEST <b id="gs-best">000000</b> &nbsp; / &nbsp; <span id="gs-pack-count">81</span> ONE-LINERS. ZERO EXCUSES.</div>
+<div class="gs-home-options"><button id="gs-home-help" class="gs-text-btn" type="button">HOW TO PLAY</button><button id="gs-home-source" class="gs-text-btn" type="button">GET THE PROJECT</button><button id="gs-home-tilt" class="gs-text-btn" type="button" hidden>ENABLE TILT</button><button id="gs-home-sound" class="gs-text-btn" type="button">SOUND ON</button></div>
+</div></div>
+<div id="gs-pause" class="gs-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gs-pause-title"><div class="gs-card"><h2 id="gs-pause-title">HOLD THAT THOUGHT.</h2><p>The street can wait. Your next word is right where you left it.</p><div class="gs-settings"><button id="gs-sound" class="gs-text-btn" type="button">SOUND ON</button><button id="gs-motion" class="gs-text-btn" type="button">MOTION FULL</button><button id="gs-mode" class="gs-text-btn" type="button">MODE: STREET</button><button id="gs-tilt" class="gs-text-btn" type="button" hidden>ENABLE TILT</button><button id="gs-fullscreen" class="gs-text-btn" type="button">FULLSCREEN</button></div><p id="gs-mode-description" class="gs-small">Street: no word timer. Opponents attack on their own rhythms; block their windup.</p><button id="gs-resume" class="gs-primary" type="button">BACK TO THE BRAWL</button><div><button id="gs-pause-help" class="gs-text-btn" type="button">HOW TO PLAY</button><button id="gs-pause-source" class="gs-text-btn" type="button">SOURCE & SENTENCES</button><button id="gs-home-return" class="gs-text-btn" type="button">MAIN MENU</button></div></div></div>
+<div id="gs-help" class="gs-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gs-help-title"><div class="gs-card"><button id="gs-help-close" class="gs-close" type="button" aria-label="Close how to play">×</button><h2 id="gs-help-title">EVERY WORD COUNTS.</h2><p>Read the whole sentence. Judge the highlighted word.</p><div class="gs-help-row"><div><strong>LEFT = ADVANCE</strong><p>Correct highlighted word? Left punch hits your opponent and advances to the next word.</p></div><div><strong>RIGHT = FIX</strong><p>Incorrect word? Right punch fixes it and hits your opponent. It stays selected; then LEFT advances.</p></div></div><div class="gs-example"><mark>Your</mark> not ready for me.</div><p class="gs-small">RIGHT changes Your to You're. Then LEFT confirms You're and advances to not. The correct word You're must not be right-punched again.</p><p class="gs-small">LEFT on a mistake or RIGHT on a correct word triggers an opponent counter. BOTH halves or SPACE raises a defensive guard: it only blocks incoming punches or kicks and never changes a word. Watch the windup cue; each opponent has a different attack rhythm and chance of attacking. Three rounds per opponent. Each cleared sentence knocks them down; they rise more bruised for the next round. Six health; one returns after winning the bout. Use Left / Right arrows or A / D. On mobile, tap a half to punch, or touch BOTH halves with two fingers to block. Hold SPACE to block on a keyboard. Tilt can be enabled on supported phones over HTTPS; resume recentres it. Escape pauses.</p><button id="gs-help-ready" class="gs-primary" type="button">GOT IT</button></div></div>
+<div id="gs-source" class="gs-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gs-source-title"><div class="gs-card"><button id="gs-source-close" class="gs-close" type="button" aria-label="Close source menu">×</button><h2 id="gs-source-title">MAKE IT YOURS.</h2><p>Download a complete offline HTML project with sentence data, 2D sprite art, and a README. No install or build step.</p><button id="gs-export-project" class="gs-primary" type="button">DOWNLOAD PROJECT .ZIP</button><div><button id="gs-export-html" class="gs-text-btn" type="button">SINGLE HTML FILE</button><button id="gs-export-pack" class="gs-text-btn" type="button">SENTENCES.TXT</button></div><p class="gs-small">Edit sentences.txt, then import it here. Each line uses {correct|wrong|explanation}. Use ~ for alternative wrong forms. Loading a pack starts a fresh run.</p><label for="gs-import" class="gs-small">IMPORT SENTENCES.TXT</label><input id="gs-import" class="gs-file" type="file" accept=".txt,text/plain"><output id="gs-pack-status" class="gs-pack-status" aria-live="polite"></output><button id="gs-reset-pack" class="gs-text-btn" type="button">RESTORE ORIGINAL PACK</button><p class="gs-small">Each opponent has three nine-pose sprite sheets: fresh, bruised, and battered. Every bout lasts three rounds, with a knockdown and bell between rounds. Settings and best score stay on this device. Audio starts after your first tap.</p></div></div>
+<div id="gs-results" class="gs-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="gs-result-title"><div class="gs-card"><div id="gs-result-kicker" class="gs-kicker">BOUT CLEAR</div><h2 id="gs-result-title">FULL STOP.</h2><div id="gs-grade" class="gs-grade">S</div><p id="gs-result-message">The last word is yours.</p><div class="gs-stats"><div><small>SCORE</small><strong id="gs-result-score">0</strong></div><div><small>ACCURACY</small><strong id="gs-result-accuracy">100%</strong></div><div><small>BEST STREAK</small><strong id="gs-result-combo">0</strong></div></div><button id="gs-next" class="gs-primary" type="button">NEXT FIGHT</button><div><button id="gs-results-home" class="gs-text-btn" type="button">MAIN MENU</button><button id="gs-results-source" class="gs-text-btn" type="button">GET THE PROJECT</button></div></div></div>
+<div id="gs-rotate" class="gs-rotate"><strong>TURN THE TABLES.</strong><p>Rotate your phone to landscape.<br>Left advances. Right fixes.<br>Both together block incoming attacks.</p></div>
+<div id="gs-version" class="gs-version">FIGHT RHYTHM / 1.9</div>
+<div id="gs-announcer" class="gs-sr" role="status" aria-live="polite"></div>
+</div>
+<script id="gs-code">
+'use strict';
+function createGrammarCore() {
+  function rng(seed) { let s=seed>>>0; return () => {s+=0x6D2B79F5;let t=Math.imul(s^(s>>>15),1|s);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;}; }
+  function parsePack(text) {
+    if(typeof text!=='string'||text.length>200000) throw new Error('Use a UTF-8 sentence pack smaller than 200 KB.');
+    const lines=text.replace(/\r/g,'').split('\n'),templates=[];
+    lines.forEach((raw,lineNumber)=>{
+      const line=raw.trim(); if(!line||line.startsWith('#')) return;
+      if(templates.length>=300) throw new Error('Use at most 300 sentences.');
+      if(line.length>350) throw new Error('Line '+(lineNumber+1)+' is too long.');
+      const words=[];let match,last=0;
+      const pattern=/\{([^{}]+)\}([.,!?;:]*)|([^\s{}]+)/g;
+      while((match=pattern.exec(line))){
+        if(line.slice(last,match.index).trim()) throw new Error('Check the braces on line '+(lineNumber+1)+'.');
+        if(match[1]){
+          const parts=match[1].split('|'),tail=match[2]||'';
+          if(parts.length!==3||!parts[0]||!parts[1]||!parts[2]) throw new Error('Line '+(lineNumber+1)+' needs {correct|wrong|explanation}.');
+          const good=parts[0].trim(),bad=parts[1].split('~').map(x=>x.trim());
+          if(!/^\S+$/.test(good)||bad.some(x=>!/^\S+$/.test(x)||x===good)) throw new Error('Each form on line '+(lineNumber+1)+' must be one word, with different correct and wrong forms.');
+          words.push({correct:good+tail,wrong:bad.map(x=>x+tail),rule:parts[2].trim()});
+        } else words.push({correct:match[3],wrong:[],rule:''});
+        last=pattern.lastIndex;
+      }
+      if(line.slice(last).trim()) throw new Error('Unclosed annotation on line '+(lineNumber+1)+'.');
+      if(words.length<3||words.length>18) throw new Error('Line '+(lineNumber+1)+' needs 3 to 18 words.');
+      if(!words.some(w=>w.wrong.length)) throw new Error('Line '+(lineNumber+1)+' needs at least one {correct|wrong|explanation} annotation.');
+      templates.push({words,source:line,lineNumber:lineNumber+1});
+    });
+    if(templates.length<1) throw new Error('Add at least one annotated sentence.');
+    return templates;
+  }
+  function makeLine(template,random,forceFirst=false,rate=0.65) {
+    const words=template.words.map(w=>({correct:w.correct,text:w.correct,wrong:w.wrong.slice(),rule:w.rule,fixed:false,passed:false}));
+    const candidates=words.map((w,i)=>w.wrong.length?i:-1).filter(i=>i>=0);
+    let errors=0;
+    for(const i of candidates) if(random()<rate){words[i].text=words[i].wrong[Math.floor(random()*words[i].wrong.length)];errors++;}
+    if(!errors){const i=candidates[Math.floor(random()*candidates.length)];words[i].text=words[i].wrong[Math.floor(random()*words[i].wrong.length)];}
+    if(forceFirst&&words[0].wrong.length)words[0].text=words[0].wrong[0];
+    return {words,index:0,actions:words.length+words.filter(w=>w.text!==w.correct).length};
+  }
+  function decide(line,side) {
+    if(!['left','right','block'].includes(side)) throw new Error('Choose left, right, or both to block.');
+    if(side==='block') return {kind:'defend'};
+    if(line.index>=line.words.length) return {kind:'complete'};
+    const word=line.words[line.index],wrong=word.text!==word.correct;
+    if(side==='right'&&wrong) return {kind:'fix',word,index:line.index};
+    if(side==='left'&&!wrong) return {kind:'strike',word,index:line.index};
+    return {kind:'counter',word,index:line.index,reason:wrong?'needs-fix':'already-correct'};
+  }
+  function apply(line,decision) {
+    if(decision.index!==line.index||decision.word!==line.words[line.index]) return false;
+    if(decision.kind==='fix'){decision.word.text=decision.word.correct;decision.word.fixed=true;return true;}
+    if(decision.kind==='strike'){decision.word.passed=true;line.index++;return true;}
+    return false;
+  }
+  function shuffle(array,random){const a=array.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  return {rng,parsePack,makeLine,decide,apply,shuffle,version:'1.9.0'};
+
+}
+const GrammarCore = createGrammarCore();
+
+
+function createBoxingControls(options) {
+  'use strict';
+  const held=new Map();let guard=false;
+  const has=side=>Array.from(held.values()).includes(side);
+  const wantsGuard=()=>has('block')||(has('left')&&has('right'));
+  function setGuard(on){if(on!==guard){guard=on;options.onGuard?.(on);}}
+  function press(side,id=side){
+    if(!['left','right','block'].includes(side)||held.has(id))return;
+    held.set(id,side);
+    // Start on pointer/key DOWN, with no chord timer or release delay.
+    // A second side converts the uncommitted attack into a block in combat.
+    if(wantsGuard()){
+      if(!guard){setGuard(true);options.onInput('block',{id,chord:true});}
+    }else options.onInput(side,{id});
+  }
+  function release(id,cancel=false){
+    const side=held.get(id);if(!side)return;held.delete(id);
+    if(cancel)options.onCancel?.(side,id);
+    setGuard(wantsGuard());
+  }
+  function clear(){held.clear();setGuard(false);}
+  return {press,release,tick(){},clear,snapshot:()=>({guard,pending:null,left:has('left'),right:has('right'),space:has('block'),immediate:true})};
+}
+
+function createEnemyDirector(config,random) {
+  'use strict';
+  random=random||Math.random;
+  let profile=null,active=null,sequence=[],counters=[],nextCheck=Infinity,side=0,serial=0;
+  const stats={checks:0,attacks:0,counters:0,contacts:0};
+  const range=pair=>pair[0]+random()*(pair[1]-pair[0]);
+  function reset(now,name,round=0) {
+    profile=config.opponents[name]||config.defaults;active=null;sequence=[];counters=[];side=0;
+    nextCheck=now+profile.grace;Object.keys(stats).forEach(k=>stats[k]=0);
+    return profile;
+  }
+  function stop(){active=null;sequence=[];counters=[];nextCheck=Infinity;}
+  function pickPattern(){
+    const entries=Object.entries(profile.patterns),sum=entries.reduce((n,[,w])=>n+w,0);let roll=random()*sum;
+    for(const [name,weight] of entries){roll-=weight;if(roll<0)return name;}
+    return entries[entries.length-1][0];
+  }
+  function start(now,strike,reason=null) {
+    const windup=strike.windup??range(profile.windup);
+    active={id:++serial,start:now,impactAt:windup,duration:windup+(strike.recovery??profile.recovery),side:side++%2?'right':'left',hit:false,reason,pattern:strike.pattern||'counter'};
+    stats.attacks++;if(reason)stats.counters++;return active;
+  }
+  function counter(now,reason){
+    // A mistake cannot cancel an attack already in flight or postpone its hit.
+    counters.push(reason);
+    if(!active){sequence=[];return start(now,{windup:profile.counterWindup,recovery:profile.recovery},counters.shift());}
+    return active;
+  }
+  function tick(now,onContact) {
+    if(!profile)return null;
+    if(active){
+      if(!active.hit&&now>=active.start+active.impactAt){active.hit=true;stats.contacts++;onContact(active);}
+      if(active&&now>=active.start+active.duration)active=null;
+      else return active;
+    }
+    if(counters.length){sequence=[];return start(now,{windup:profile.counterWindup},counters.shift());}
+    if(sequence.length)return start(now,sequence.shift());
+    if(now<nextCheck)return null;
+    // One Bernoulli trial per cadence, never a per-frame probability or catch-up burst.
+    nextCheck=now+profile.interval+range([-profile.jitter,profile.jitter]);stats.checks++;
+    if(random()>=profile.chance)return null;
+    const pattern=pickPattern();sequence=(config.patterns[pattern]||config.patterns.single).map(s=>({...s,pattern}));
+    return start(now,sequence.shift());
+  }
+  return {reset,stop,counter,tick,get active(){return active;},get profile(){return profile;},snapshot:()=>({profile,nextCheck,active:active?{...active}:null,pendingCounters:counters.length,pendingStrikes:sequence.length,stats:{...stats}})};
+}
+
+function createFightCamera(config) {
+  'use strict';
+  config=config||{};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,rate,dt)=>a+(b-a)*(1-Math.exp(-rate*dt));
+  let near=0,far=0,x=0,y=0,targetX=0,targetY=0,baseline=null,source='mouse';
+  let frame={near:{scale:1,x:0,y:0,angle:0,css:''},far:{scale:1,x:0,y:0,angle:0,svg:''},amount:0};
+  function pointer(nx,ny){if(source==='gyro')return;targetX=clamp(nx,-1,1);targetY=clamp(ny,-1,1);}
+  function leave(){if(source==='mouse')targetX=targetY=0;}
+  function calibrate(){baseline=null;targetX=targetY=0;}
+  function orientation(beta,gamma,angle=0){
+    if(!Number.isFinite(beta)||!Number.isFinite(gamma))return false;
+    const a=angle*Math.PI/180;
+    const horizontal=gamma*Math.cos(a)+beta*Math.sin(a),vertical=beta*Math.cos(a)-gamma*Math.sin(a);
+    if(!baseline||baseline.angle!==angle){baseline={horizontal,vertical,angle};targetX=targetY=0;}
+    else{const delta=(a,b)=>((a-b+540)%360)-180;targetX=clamp(delta(horizontal,baseline.horizontal)/18,-1,1);targetY=clamp(delta(vertical,baseline.vertical)/18,-1,1);}
+    source='gyro';return true;
+  }
+  function useMouse(){source='mouse';calibrate();}
+  function step(dt,active,motion=true,shakeX=0,shakeY=0){
+    const target=active&&motion?1:0;
+    near=smooth(near,target,target?5.0:6.0,dt);far=smooth(far,target,target?2.8:5.5,dt);
+    if(!motion)near=far=x=y=0;
+    else{x=smooth(x,target?targetX:0,7,dt);y=smooth(y,target?targetY:0,7,dt);}
+    if(!target&&near<.00005&&far<.00005)near=far=x=y=0;
+    const ns=1+near*(config.foregroundZoom??.055),fs=1+far*(config.backgroundZoom??.025);
+    // Both zooms share the fixed bottom-centre anchor. Only the rear layer overscans.
+    const nx=shakeX-x*near*5,ny=shakeY-y*near*2,na=near*(.10-x*.13);
+    const fx=shakeX-x*far*(config.parallaxX??17),fy=shakeY-y*far*(config.parallaxY??7),fa=far*(.035-x*.055);
+    const overscan=1+far*.024;
+    frame={amount:near,source,input:{x:targetX,y:targetY},near:{scale:ns,x:nx,y:ny,angle:na,css:'translate('+nx/16+'%,'+ny/9+'%) rotate('+na+'deg) scale('+ns+')'},far:{scale:fs,x:fx,y:fy,angle:fa,svg:'translate('+fx+' '+fy+') translate(800 900) rotate('+fa+') scale('+fs+') translate(-800 -900) translate(800 450) scale('+overscan+') translate(-800 -450)'}};
+    return frame;
+  }
+  return {pointer,leave,orientation,calibrate,useMouse,step,get frame(){return frame;}};
+}
+
+function createInkArt(){
+const defs=()=>'<defs><linearGradient id="alleyShade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#121121" stop-opacity=".26"/><stop offset=".45" stop-color="#121121" stop-opacity="0"/><stop offset="1" stop-color="#090e1b" stop-opacity=".52"/></linearGradient></defs>';
+function backdrop(type=0,bg=''){return '<image href="'+bg+'" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/><rect width="1600" height="900" fill="url(#alleyShade)"/>';}
+return {defs,backdrop};
+}
+const InkArt=createInkArt();
+
+function createSpriteAssets(){return {"version":"1.9.0","profile":"web","buildScript":"\"\"\"Build the self-contained browser game. Standard Python only.\"\"\"\nfrom pathlib import Path\nimport argparse,base64,json,re,shutil\nROOT=Path(__file__).resolve().parent\n\ndef inline(value):\n    return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('\u003c','\\\\u003c').replace('\\u2028','\\\\u2028').replace('\\u2029','\\\\u2029')\n\ndef uri(path):\n    mime='image/webp' if path.suffix=='.webp' else 'image/png'\n    return 'data:'+mime+';base64,'+base64.b64encode(path.read_bytes()).decode('ascii')\n\ndef build(profile='hq',output='index.html',fragment=False):\n    target=ROOT/output\n    target.parent.mkdir(parents=True,exist_ok=True)\n    def payload(path):\n        if profile!='web':return uri(path)\n        relative=path.relative_to(ROOT)\n        destination=target.parent/relative\n        destination.parent.mkdir(parents=True,exist_ok=True)\n        if path.resolve()!=destination.resolve():shutil.copy2(path,destination)\n        return relative.as_posix()\n    metadata=json.loads((ROOT/'src/sprite-metadata.json').read_text())\n    assets={'version':'1.9.0','profile':profile,'buildScript':(ROOT/'build.py').read_text(),'frameNames':{\n        'hands':['highGuard','guardShift','cockBack','extension','contact','hook','followThrough','recovery','block'],\n        'fighters':['guard','weaveLeft','weaveRight','windup','counterpunch','hitLeft','hitRight','tightGuard','knockout'],\n        'kickers':['martialGuard','weaveLeft','weaveRight','kneeChamber','highKickContact','hitLeft','hitRight','retractGuard','knockout']\n    },'prompts':(ROOT/'assets/sprites/generation-prompts.txt').read_text(),'atlases':{},'backgrounds':[]}\n    for name,a in metadata.items():\n        path=ROOT/'assets/sprites'/a.get('file',f'{name}.png')\n        width,height=a['width'],a['height']\n        if a.get('hq'):\n            candidate=ROOT/'assets/sprites'/a['hq']['file']\n            if candidate.exists() and (not path.exists() or candidate.stat().st_mtime>=path.stat().st_mtime): path=candidate\n        assets['atlases'][name]={'width':width,'height':height,'columns':a['columns'],'rows':a['rows'],'frameCrop':a.get('frameCrop'),'data':payload(path)}\n    for name in ['station','rooftops','warehouse']:\n        path=ROOT/'assets'/(name+'.png')\n        if (ROOT/'assets'/(name+'-hq.webp')).exists(): path=ROOT/'assets'/(name+'-hq.webp')\n        if not path.exists(): path=ROOT/'assets'/(name+'.webp')\n        assets['backgrounds'].append({'name':name,'data':payload(path)})\n    background=ROOT/'assets/inkside-alley.png'\n    if (ROOT/'assets/inkside-alley-hq.webp').exists(): background=ROOT/'assets/inkside-alley-hq.webp'\n    if not background.exists(): background=ROOT/'assets/inkside-alley.webp'\n    data_code='function createSpriteAssets(){return '+inline(assets)+';}\\nconst SpriteAssets=createSpriteAssets();\\n'\n    app=(ROOT/'src/game.js').read_text()\n    app=app.replace('__PACK_JSON__',inline((ROOT/'sentences.txt').read_text()),1)\n    app=app.replace('__BG_JSON__',inline(payload(background)),1)\n    app=app.replace('__README_JSON__',inline((ROOT/'README.txt').read_text()),1)\n    app=app.replace('__COMBAT_JSON__',inline(json.loads((ROOT/'combat.json').read_text())),1)\n    code='\\n'.join([(ROOT/'src/core.js').read_text(),(ROOT/'src/boxing-controls.js').read_text(),(ROOT/'src/enemy-ai.js').read_text(),(ROOT/'src/fight-camera.js').read_text(),(ROOT/'src/background-art.js').read_text(),data_code,(ROOT/'src/sprite-renderer.js').read_text(),app])\n    if '\u003c/script' in code.lower(): raise ValueError('Unsafe closing script sequence in source')\n    css=(ROOT/'src/style.css').read_text()\n    body=(ROOT/'src/ui.html').read_text()\n    content='\u003cstyle id=\"gs-style\">'+css+'\u003c/style>\\n'+body+'\\n\u003cscript id=\"gs-code\">'+code+'\u003c/script>'\n    if not fragment:\n        extra='html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b101d;display:grid;place-items:center}#gs{max-width:calc(100dvh * 16 / 9);max-height:100dvh}'\n        content='\u003c!doctype html>\\n\u003chtml lang=\"en\" data-grammar-slam=\"standalone\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\u003cmeta name=\"theme-color\" content=\"#101522\">\u003ctitle>Grammar Slam\u003c/title>\u003cstyle>'+extra+'\u003c/style>\u003c/head>\u003cbody>'+content+'\u003c/body>\u003c/html>'\n    target.write_text(content)\n    if profile=='web' and (ROOT/'sentences.txt').resolve()!=(target.parent/'sentences.txt').resolve():shutil.copy2(ROOT/'sentences.txt',target.parent/'sentences.txt')\n    print(json.dumps({'profile':profile,'file':str(target),'bytes':target.stat().st_size,'spriteSheets':len(assets['atlases'])}))\n    return code\n\nif __name__=='__main__':\n    p=argparse.ArgumentParser()\n    p.add_argument('--profile',choices=['hq','web'],default='hq')\n    p.add_argument('--out',default='index.html')\n    p.add_argument('--fragment',action='store_true')\n    a=p.parse_args()\n    build(a.profile,a.out,a.fragment)\n","frameNames":{"hands":["highGuard","guardShift","cockBack","extension","contact","hook","followThrough","recovery","block"],"fighters":["guard","weaveLeft","weaveRight","windup","counterpunch","hitLeft","hitRight","tightGuard","knockout"],"kickers":["martialGuard","weaveLeft","weaveRight","kneeChamber","highKickContact","hitLeft","hitRight","retractGuard","knockout"]},"prompts":"GRAMMAR SLAM 1.7 — ART DIRECTION AND DAMAGE STATES\n\nHAND ATLAS EDIT\nRetain clean tan-skin black-ink three-tone style, minimal black wrist wrap,\n3x3 transparent layout and the nine animation poses. Correct the anatomy\nof a TRUE RIGHT hand. In PALM-facing high guard the thumb root and thenar\npad are on the VIEWER RIGHT, index finger near the thumb/right, pinky left.\nThe thumb curls inward from its outside-right root across the folded fingers.\nFour curled fingers, one thumb, straight wrist, forearm connected from lower\nright. As the arm rolls into its cross the BACK becomes visible and the\nthumb correctly moves to the opposite/left edge. Frames: guard, guard shift,\ncock-back, rotating extension, back-view contact, hook, overshoot, recovery,\nvertical block. Mirror this verified right arm in code for the left hand.\nNo extra fingers, left-handed palm on a right arm, glow, grid or caption.\n\nOPPONENT ATLAS EDITS\nRetain Tony, Roxy, Caps Lock and Editor identities, faces, clothes and the\nsame accomplished ink-and-cel comic illustration. Redraw complete missing\nshoulders/arms; do not just add padding around previously clipped silhouettes.\nWIDE landscape 3:2 canvas, exactly 3 columns by 3 rows, each cell also 3:2.\nComplete upper body, head, BOTH shoulder contours, both elbows and fists.\nAt least 10% requested clear margin left/right, 5% above hair. No drawing\nmay touch a cell's left/right border in any pose. No legs. Lower torso may\nmeet the bottom. Head roughly 40-45% cell height. Nine frames: guard,\nleft/right weave, windup, foreshortened counterpunch, hit recoils right/left,\ntight guard and backward KO slump. Preserve expressive face/hair movement.\nTransparent alpha outside each character, no background, halo, frame or text.\nTony: slick black hair, square jaw, stubble, open white rolled-sleeve shirt.\nRoxy: adult fiery redhead, gold hoops, white ruffled blouse, black gloves.\nCaps: muscular aviator-cap bruiser with goggles, olive tank and wristbands.\nEditor: teal mohawk, gold sleeveless vest, black tank and wrist wraps.\n\nAll five masters were edited with the built-in image generator. Side-alpha\nbounds were checked across all opponent cells; minimum measured clearance\nis recorded in tests/sprite-bounds.json. The arena assets remain unchanged.\n\nROUND TWO / LIGHT BRUISING — FOUR ADDITIONAL NINE-POSE SHEETS\nUse each existing fresh atlas as the strict reference. Preserve its exact\nidentity, nine poses, scale, cell registration, costumes, hair and ink/cel\nrendering. Add small pink and purple bruises at the cheekbone and temple,\nand scattered light bruises on shoulders and arms. Most skin stays clean.\nNo blood, wounds, extra objects or changes to hand anatomy. Export the\nsame 1536 x 1024 three-column, three-row layout with transparent alpha.\nEvery silhouette stays inside its own cell with clear side gutters.\n\nROUND THREE / HEAVY BRUISING — FOUR ADDITIONAL NINE-POSE SHEETS\nUse the same fresh atlas and identity. Keep all nine animation poses and\nregistration unchanged. Build stronger dark purple under-eye, cheek and\ntemple bruising, tired puffy eyes and prominent arm/shoulder bruises while\npreserving recognizable features and readable expressions. No blood.\nMaintain clothing, complete shoulders and hands, clean linework, same\nlighting, and a truly transparent background outside each separate figure.\n\nROXY REGISTRATION REFINEMENT\nThe fresh image is the strict layout/silhouette authority; the damaged\nimage supplies only bruising colors. Preserve every hair contour and all\nnine exact positions. Do not expand or shift the bottom-right KO hair into\nthe adjacent guard cell. Keep at least 25 requested empty pixels on each\nside of every figure; remove background haze/ghost silhouettes. Both final\nRoxy damage sheets passed the same cell-boundary checks as all others.\n\nROCKY REWRITE / REFERENCE-BASED ADDITION\nThe three following sheets were created with the built-in image generator.\nThe supplied boxer is the identity reference; the existing Tony sheet is\nonly the game-style and nine-pose layout reference. Prompt set:\n\nROCKY REWRITE / FRESH\nUse case: style-transfer. Asset type: transparent nine-frame opponent sprite atlas for Grammar Slam. Image 1 is the CHARACTER IDENTITY reference (the supplied shirtless cartoon boxer). Image 2 is the EXACT ART STYLE, framing, proportions, lighting and 3x3 POSE LAYOUT reference (the existing Grammar Slam Tony atlas). Create a NEW fighter in the image-2 game style using image-1 identity: swept-back medium-length wavy dark hair, long distinctive angular face, prominent cheekbones and broad cleft chin, heavy asymmetrical eyelids, serious determined expression, muscular tan bare chest and shoulders, RED boxing gloves with white highlights, blue waistband and gold championship buckle and red/white trunks only if visible at the very bottom. Preserve his recognizable face; do not turn him into Tony or give him Tony's shirt. Match the accomplished thick black ink contours, controlled fine hatching, rich cel shading and clean comic street-brawler finish of image 2; not the simpler flat drawing style of image 1, no pixel art, no 3D. FRESH undamaged state, no bruises, blood or wounds. Exactly 1536 by 1024 landscape with exactly 3 equal columns and 3 equal rows. Each cell is a WIDE 512 by 341 upper-body portrait at consistent size, head about 42 percent of cell height, lower torso at the cell bottom. Complete head, BOTH shoulders, BOTH elbows and both red gloves in every pose. NOTHING may cross a cell side or overlap another cell: request at least 35 pixels transparent left/right gutter and 10 pixels above hair in all cells, even the punch. Nine poses in row-major order MATCH the style reference: 0 forward compact high boxing guard; 1 defensive lean/weave left; 2 weave right; 3 cock back a punch with opposite glove guarding face; 4 strong foreshortened straight glove punch towards the camera with bent rear arm guard; 5 face recoils toward image right from a hit; 6 face recoils toward image left; 7 elbows-in very tight high guard; 8 backward knockout slump with head tipped back and gloves dropping outward. These must be genuinely nine expressive drawn poses of the SAME boxer. TRUE transparent alpha everywhere outside each separate character, absolutely no background, shadows behind him, vignette, grid, captions, numbers, wordmarks, frame borders or watermark. Keep full shoulder contours and side clearance, not clipped.\n\nROCKY REWRITE / LIGHT BRUISING\nUse case: identity-preserve. Edit this exact transparent Grammar Slam boxer nine-pose sprite atlas to create its next damage-state sheet. STRICTLY LOCK the canvas 1536x1024, 3x3 grid, same nine poses in same order, exact cell registration, head/face identity, hair silhouette, red gloves, blue/gold championship belt, costume, skin tone, lighting, black ink lines, rich cel shading and character size. Do not re-pose, shift, enlarge or crop any figure. Keep complete shoulders, elbows and gloves and at least 25 transparent pixels to both sides within EVERY cell. Preserve his distinctive heavy-lidded asymmetrical face and red gloves. Only change exposed SKIN shading to add the requested fight bruises; preserve existing eye shadows. No blood, wounds, background, opaque matte, drop shadow, text, grid or frame. Alpha zero everywhere outside each of the nine separate characters, no ghost background pixels or cross-cell bleed. LIGHT DAMAGE, after round one: a clear but modest pink-purple cheekbone bruise on the other side from his existing blue eye shadow, small temple bruise, a few light rosy-purple marks on shoulders and upper arms. Most skin remains clean.\n\nROCKY REWRITE / HEAVY BRUISING\nUse case: identity-preserve. Edit this exact transparent Grammar Slam boxer nine-pose sprite atlas to create its next damage-state sheet. STRICTLY LOCK the canvas 1536x1024, 3x3 grid, same nine poses in same order, exact cell registration, head/face identity, hair silhouette, red gloves, blue/gold championship belt, costume, skin tone, lighting, black ink lines, rich cel shading and character size. Do not re-pose, shift, enlarge or crop any figure. Keep complete shoulders, elbows and gloves and at least 25 transparent pixels to both sides within EVERY cell. Preserve his distinctive heavy-lidded asymmetrical face and red gloves. Only change exposed SKIN shading to add the requested fight bruises; preserve existing eye shadows. No blood, wounds, background, opaque matte, drop shadow, text, grid or frame. Alpha zero everywhere outside each of the nine separate characters, no ghost background pixels or cross-cell bleed. HEAVY DAMAGE, after round two: visibly strong dark purple swelling and bruises around BOTH eyes, purple cheekbones and temple, bruised lower cheek and jaw, and several prominent purple/blue marks on shoulders, upper chest and forearms. His tired determined expression stays recognizable. Clearly more damage than a few small bruises, but no gore.\n\nEXPANDED ROSTER / FOURTEEN CHARACTERS\nBruce Lee, Van Damme, Terminator, Bond, Cyrus, Kim, Machete, Mamba, Norris,\nSeagal, Trump, Vergara, Willis and Wolf join the original nine opponents.\nThe exact per-character fresh and damage prompts are in the downloadable\nsource project at assets/sprites/expanded-roster-prompts.json.\nIdentity and costume reference: each supplied character illustration.\nStyle reference: Grammar Slam's existing Typo Tony atlas.\nUse accomplished thick black ink, controlled hatching, rich cel shading,\nexpressive faces and clear silhouettes. Fresh sheets are 1536 x 1024,\nthree equal columns and rows. Nine complete standing figures, hair to feet,\nwith all silhouettes inside their cells and wide transparent side gutters.\nGuard, weave left, weave right, windup, attack contact, directional hit\nrecoils, tight recovery guard, and backward knockout slump.\nBruce Lee and Van Damme replace windup/contact/recovery with a raised-knee\nchamber, high foreshortened foot kick toward the camera, and leg retraction.\nBoth hands defend in their kick poses; retain a complete supporting leg.\nTerminator has a charcoal suit, gold tie, sunglasses/red cyber-eye, complete\ndark trousers and boots. No podium. Cyrus has short blonde hair, white crop\ntop, pink shorts and brown work boots. No ball or chain. Kim has a dark high\nponytail, red dress and red boots. No cannon or wheels. All stand on legs.\nRemove reference guns, blades and handheld props for empty-handed combat.\n\nDAMAGE STATES / SKIN-ONLY REFINEMENT\nKeep exact fresh-sheet identity, pose order, scale and registration. Bruises\ngo only on face, neck, hands and visibly bare upper skin. All hair, garments,\nboots, accessories and everything below the waist stay unchanged. Do not\npaint bruises on fabric or recolor a costume. Light damage has small visible\ncheek/temple marks with most skin clean. Heavy damage has pronounced purple\nunder-eye, cheekbone, temple and exposed-arm bruises, clearly more than light.\nNo blood or open wounds. Preserve each kick and hand position exactly.\nRetain transparent alpha and complete anatomy; no matte, background haze,\ndrop shadows, text, grids, cross-cell bleed or clipped side contours.\n\nCLOSE-UP CORRECTION / 1.7 — CURRENT RUNTIME ART\nAll 14 added fighters were REDRAWN at the approved Tony portrait scale.\nEach cell is a close head/shoulder/upper-chest illustration. Large faces and\nhands are drawn at that size. No tiny full-body figures, upscaled crops or\nframeCrop zoom. Head/hair requested about42-48% of cell height. Complete\nshoulder, elbow and hand contours stay inside their individual cells.\nKeep at least8 actual clear transparent side pixels, with no matte/haze.\nThe same three-by-three pose sequence, identities and costumes are retained.\nKickers have a knee entering the lower foreground, then a large sole-forward\nfoot toward the viewer while both hands defend. Supporting body is off-camera.\nEvery new state is a native1536x1024 PNG. Runtime encodings are lossless with\nidentical dimensions. No reduced-size atlases are used by the playable game.\nDetailed character briefs, damage prompts and targeted cleanup prompts are\nin expanded-roster-prompts.json. Earlier full-body directions above document\nthe superseded1.6 iteration and do not describe the1.7 combat sprites.\n\n\nGRAMMAR SLAM 1.8 - APPROVED LIKENESS REFRESH\nOmar approved the fresh Seagull, Van Damme, Wills and Bond faces on 2 December 2026 (love them continue). Preserve the distinctive original caricature proportions; Tony governs ink/cel style only. Separate round-two and round-three injury illustrations now include anatomical eyelid/cheek swelling, partial eye closure and localized blue-violet/plum bruising, varying by fighter. Exact prompt sets and approval references are in likeness-refresh-prompts.json and assets/likeness-references. All accepted images remain native size with no pixel downsampling.\n","atlases":{"hands":{"width":1263,"height":1246,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/hands-hq.webp"},"tony":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/tony-hq.webp"},"roxy":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/roxy-hq.webp"},"caps":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/caps-hq.webp"},"editor":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/editor-hq.webp"},"tony_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/tony_bruised-hq.webp"},"tony_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/tony_battered-hq.webp"},"roxy_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/roxy_bruised-hq.webp"},"roxy_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/roxy_battered-hq.webp"},"caps_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/caps_bruised-hq.webp"},"caps_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/caps_battered-hq.webp"},"editor_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/editor_bruised-hq.webp"},"editor_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/editor_battered-hq.webp"},"rocky":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/rocky-hq.webp"},"rocky_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/rocky_bruised-hq.webp"},"rocky_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/rocky_battered-hq.webp"},"brucelee":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/brucelee-hq.webp"},"brucelee_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/brucelee_bruised-hq.webp"},"brucelee_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/brucelee_battered-hq.webp"},"vandam":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/vandam-hq.webp"},"vandam_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/vandam_bruised-hq.webp"},"vandam_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/vandam_battered-hq.webp"},"arnold":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/arnold-hq.webp"},"arnold_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/arnold_bruised-hq.webp"},"arnold_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/arnold_battered-hq.webp"},"bond":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/bond-hq.webp"},"bond_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/bond_bruised-hq.webp"},"bond_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/bond_battered-hq.webp"},"cyrus":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/cyrus-hq.webp"},"cyrus_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/cyrus_bruised-hq.webp"},"cyrus_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/cyrus_battered-hq.webp"},"kim":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/kim-hq.webp"},"kim_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/kim_bruised-hq.webp"},"kim_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/kim_battered-hq.webp"},"machete":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/machete-hq.webp"},"machete_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/machete_bruised-hq.webp"},"machete_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/machete_battered-hq.webp"},"mamba":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/mamba-hq.webp"},"mamba_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/mamba_bruised-hq.webp"},"mamba_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/mamba_battered-hq.webp"},"noris":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/noris-hq.webp"},"noris_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/noris_bruised-hq.webp"},"noris_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/noris_battered-hq.webp"},"seagull":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/seagull-hq.webp"},"seagull_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/seagull_bruised-hq.webp"},"seagull_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/seagull_battered-hq.webp"},"trump":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/trump-hq.webp"},"trump_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/trump_bruised-hq.webp"},"trump_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/trump_battered-hq.webp"},"vergara":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/vergara-hq.webp"},"vergara_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/vergara_bruised-hq.webp"},"vergara_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/vergara_battered-hq.webp"},"wills":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/wills-hq.webp"},"wills_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/wills_bruised-hq.webp"},"wills_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/wills_battered-hq.webp"},"wolf":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/wolf-hq.webp"},"wolf_bruised":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/wolf_bruised-hq.webp"},"wolf_battered":{"width":1536,"height":1024,"columns":3,"rows":3,"frameCrop":null,"data":"assets/sprites/wolf_battered-hq.webp"}},"backgrounds":[{"name":"station","data":"assets/station-hq.webp"},{"name":"rooftops","data":"assets/rooftops-hq.webp"},{"name":"warehouse","data":"assets/warehouse-hq.webp"}]};}
+const SpriteAssets=createSpriteAssets();
+
+function createSpriteRenderer(context) {
+  'use strict';
+  const {root,g,preferences,camera}=context,$=id=>document.getElementById('gs-'+id);
+  const canvas=document.createElement('canvas');canvas.id='gs-combat';canvas.className='gs-combat';canvas.setAttribute('aria-hidden','true');
+  root.insertBefore(canvas,root.querySelector('.gs-vignette'));
+  const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
+  const fx=document.createElementNS('http://www.w3.org/2000/svg','svg');fx.id='gs-contact-art';fx.classList.add('gs-contact-art');fx.setAttribute('viewBox','0 0 1600 900');fx.setAttribute('aria-hidden','true');root.insertBefore(fx,$('hitzones'));
+  const loaded={},pending={},lastFrames={enemy:'loading',left:0,right:0};
+  const legacyFamilies=['tony','roxy','caps','editor','rocky'];
+  let activeFamily='tony',nextFamily=null;
+  let ready=false,error='',idleClock=0,width=0,height=0,guardMix=0;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>1-Math.pow(1-clamp(t,0,1),3);
+  const start=$('start'),startLabel=start.textContent;start.disabled=true;start.textContent='LOADING THE FIGHTERS…';root.dataset.spriteState='loading';
+  const familyOf=op=>op?.sprite||legacyFamilies[op?.type||0]||'tony';
+  const stateNames=family=>[family,family+'_bruised',family+'_battered'];
+  function prune(){
+    const keep=new Set(['hands',...stateNames(activeFamily),...(nextFamily?stateNames(nextFamily):[])]);
+    for(const name of Object.keys(loaded))if(!keep.has(name))delete loaded[name];
+  }
+  function ensure(name){
+    if(loaded[name])return Promise.resolve();if(pending[name])return pending[name];
+    const a=SpriteAssets.atlases[name];if(!a)return Promise.reject(new Error('Missing '+name+' sprite atlas.'));
+    pending[name]=new Promise((resolve,reject)=>{
+      const img=new Image();img.decoding='async';
+      img.onload=()=>{loaded[name]={...a,image:img,frames:[]};delete pending[name];prune();resolve();};
+      img.onerror=()=>{delete pending[name];reject(new Error('Could not decode '+name+' sprite atlas.'));};img.src=a.data;
+    });return pending[name];
+  }
+  function isReadyFor(op){return stateNames(familyOf(op)).every(name=>!!loaded[name]);}
+  function prepare(op){
+    const family=familyOf(op);activeFamily=family;nextFamily=null;prune();root.dataset.spriteState=isReadyFor(op)?'ready':'loading';
+    return Promise.all(stateNames(family).map(ensure)).then(()=>{if(activeFamily===family)root.dataset.spriteState='ready';return true;}).catch(e=>{error=e.message;root.dataset.spriteState='error';$('feedback').textContent=error;return false;});
+  }
+  function prefetch(op){
+    nextFamily=familyOf(op);prune();return Promise.all(stateNames(nextFamily).map(ensure)).catch(()=>{});
+  }
+  const promise=Promise.all(['hands',...stateNames('tony')].map(ensure)).then(()=>{ready=true;root.dataset.spriteState='ready';start.disabled=false;start.textContent=startLabel;}).catch(e=>{error=e.message;root.dataset.spriteState='error';start.textContent='RELOAD TO LOAD ART';$('feedback').textContent=error;console.error(e);});
+  function resize(){
+    const r=root.getBoundingClientRect();if(!r.width||!r.height)return;
+    const dpr=Math.min(window.devicePixelRatio||1,3,Math.sqrt(5000000/(r.width*r.height)));
+    const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
+    if(w!==width||h!==height){canvas.width=width=w;canvas.height=height=h;}
+    ctx.setTransform(w/1600,0,0,h/900,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  }
+  function bindWorld(){fx.replaceChildren();for(const name of ['speedlines','impact']){const n=$(name);if(n)fx.appendChild(n);}}
+  // Cache cells only for the active fighter, keeping all state atlases light.
+  function cell(name,frame){
+    const a=loaded[name];if(!a)return null;
+    if(!a.frames[frame]){
+      const col=frame%a.columns,row=Math.floor(frame/a.columns),margin=1;
+      const sx=Math.round(a.width*col/a.columns)+margin,ex=Math.round(a.width*(col+1)/a.columns)-margin;
+      const sy=Math.round(a.height*row/a.rows)+margin;
+      const ey=sy+Math.round((Math.round(a.height*(row+1)/a.rows)-margin-sy)*(a.frameCrop?.height||1));
+      const picture=document.createElement('canvas');picture.width=ex-sx;picture.height=ey-sy;
+      picture.getContext('2d').drawImage(a.image,sx,sy,ex-sx,ey-sy,0,0,picture.width,picture.height);a.frames[frame]=picture;
+    }
+    return a.frames[frame];
+  }
+  let currentAtlas='';
+  function drawFrame(name,frame,x,y,w,h,options={}){
+    const im=cell(name,frame);if(!im)return;
+    ctx.save();ctx.globalAlpha=options.alpha??1;
+    if(options.flip){ctx.translate(1600,0);ctx.scale(-1,1);}
+    if(options.rotation){ctx.translate(x+w*.5,y+h*.65);ctx.rotate(options.rotation);ctx.translate(-x-w*.5,-y-h*.65);}
+    ctx.drawImage(im,x,y,w,h);ctx.restore();
+  }
+  root.dataset.animationSkin='rigid';
+  const lastPoses={};
+  function handPose(age,duration=.225,from=null){
+    const guard={frame:0,x:620,y:355,w:800,r:-.045};
+    const keys=[
+      {t:0,...(from||guard)},
+      {t:.018,frame:2,x:660,y:380,w:800,r:-.065},
+      {t:.035,frame:3,x:655,y:300,w:905,r:-.045},
+      {t:.060,frame:4,x:620,y:255,w:970,r:-.025},
+      {t:.083,frame:5,x:600,y:275,w:970,r:.015},
+      {t:.112,frame:6,x:630,y:300,w:950,r:.035},
+      {t:.161,frame:7,x:650,y:335,w:855,r:-.025},
+      {t:.225,...guard}
+    ];
+    let a=keys[0],b=keys[1];for(let i=1;i<keys.length;i++){if(age<keys[i].t){a=keys[i-1];b=keys[i];break;}a=keys[i];b=keys[Math.min(i+1,keys.length-1)];}
+    const t=ease((age-a.t)/Math.max(.001,b.t-a.t));return {frame:a.frame,x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),w:lerp(a.w,b.w,t),r:lerp(a.r,b.r,t)};
+  }
+  function drawHand(side,p){drawFrame('hands',p.frame,p.x,p.y,p.w,p.w,{flip:side==='left',rotation:p.r});lastFrames[side]=p.frame;lastPoses[side]={...p};}
+  function draw(dt){
+    canvas.style.transform=camera.frame.near.css;fx.style.transform=camera.frame.near.css;ctx.clearRect(0,0,1600,900);if(!ready)return;
+    if(!g.paused&&g.freeze<=0)idleClock+=dt;
+    const home=g.phase==='home',type=home?0:(g.op?.type||0),damage=home?0:clamp(g.lineIndex,0,2),family=home?'tony':familyOf(g.op);
+    const name=family+(damage===1?'_bruised':damage===2?'_battered':'');
+    if(currentAtlas!==name){if(loaded[currentAtlas])loaded[currentAtlas].frames=[];currentAtlas=name;}
+    root.dataset.damageState=['fresh','bruised','battered'][damage];root.dataset.opponentAtlas=name;root.dataset.attackType=g.op?.attack||'punch';
+    const action=g.action,age=action?g.clock-action.start:0;
+    const isDown=['rounddown','ko','between','won'].includes(g.phase),attack=g.enemyAttack,attackAge=attack?g.clock-attack.start:0,attacking=!!attack&&g.phase==='playing';
+    const lively=preferences.motion&&!isDown&&g.phase!=='getup';
+    const sway=lively?Math.sin(idleClock*2.6+type*.8):0,bob=lively?Math.sin(idleClock*5.2+type*.5):0;
+    const atlas=loaded[name];if(!atlas){lastFrames.enemy=name+':loading';root.dataset.spriteEnemy=lastFrames.enemy;return;}
+    const aspect=(atlas.width/atlas.columns)/(atlas.height/atlas.rows*(atlas.frameCrop?.height||1));
+    let h=home?765:900,w=h*aspect,cx=home?1200:800,base=home?980:1190,pose=0,rotation=0,flip=false;
+    cx+=sway*(home?12:25);base+=bob*8;rotation=lively?sway*.016:0;
+    if(!home&&g.phase==='intro'){const p=ease((g.clock-g.phaseStart)/.65);base+=lerp(120,0,p);}
+    const cycle=(idleClock+type*.35)%3.8;
+    if(lively&&cycle>1.1&&cycle<1.42)pose=1;else if(lively&&cycle>2.70&&cycle<3.02)pose=2;
+    if(isDown){
+      const t=['rounddown','ko'].includes(g.phase)?g.clock-g.phaseStart:2;pose=t<.15?(g.hitSide>0?5:6):8;
+      if(t>.15){const fall=ease((t-.15)/.70);base+=fall*610;cx+=g.hitSide*fall*160;rotation=g.hitSide*fall*.24;}
+    }else if(g.phase==='getup'){
+      const rise=clamp((g.clock-g.phaseStart-.10)/.95,0,1),p=ease(rise);
+      base+=(1-p)*610;cx+=g.hitSide*(1-p)*160;rotation=g.hitSide*(1-p)*.24;
+      pose=rise<.42?8:rise<.88?7:0;
+    }else if(g.phase==='defeated'||g.phase==='lost'){pose=4;h*=1.10;w=h*aspect;}
+    else if(attacking){
+      flip=attack.side==='left';
+      const launch=Math.max(.04,attack.impactAt-.12);
+      if(attackAge<launch){pose=3;cx+=Math.sin(attackAge/launch*Math.PI)*18;rotation+=.025;}
+      else if(attackAge<attack.impactAt+.14){pose=4;const reach=attackAge<attack.impactAt?ease((attackAge-launch)/.12):1-ease((attackAge-attack.impactAt)/.14);h*=1+reach*.08;w=h*aspect;}
+      else pose=7;
+    }else if(action?.hit&&['strike','fix'].includes(action.kind)){
+      const since=age-action.impactAt;if(since<.20)pose=g.hitSide>0?5:6;
+      cx+=clamp(g.headX,-90,90)*.70+g.bodyX*.30;rotation+=clamp(g.headX,-90,90)*.0012;
+    }
+    ctx.save();if(flip){ctx.translate(1600,0);ctx.scale(-1,1);cx=1600-cx;}
+    ctx.translate(cx,base-h*.35);ctx.rotate(rotation);ctx.translate(-cx,-base+h*.35);
+    // Rigid artwork only: no mesh deformation, stretching or wavy skin.
+    drawFrame(name,pose,cx-w/2,base-h,w,h);
+    ctx.restore();lastFrames.enemy=name+':'+pose;
+    if(!home){
+      const target=(g.guarding||g.clock<=g.guardUntil)?1:0;
+      if(!g.paused)guardMix+=(target-guardMix)*(1-Math.exp(-24*dt));
+      const contact=g.enemyContact,contactAge=contact?g.clock-contact.start:10;
+      const recoil=contact?.blocked?(1-clamp(contactAge/.20,0,1)):0;
+      let left={frame:guardMix>.4?8:(lively&&Math.sin(idleClock*2.9)>.8?1:0),x:lerp(620,500,guardMix),y:lerp(355,265,guardMix)+bob*4+recoil*23,w:lerp(800,860,guardMix),r:lerp(-.045,-.025,guardMix)};
+      let right={...left,y:left.y+(lively?Math.sin(idleClock*5.8+1)*6:0)};
+      let punching=null,latestPunch=-Infinity;
+      for(const side of ['left','right']){
+        const arm=g.arms?.[side];if(!arm)continue;
+        const age=g.clock-arm.start;
+        if(age<arm.duration){const p=handPose(age,arm.duration,arm.from);if(side==='left')left=p;else right=p;if(arm.start>=latestPunch){punching=side;latestPunch=arm.start;}}
+      }
+      // Shield takes priority over both recovery tracks.
+      if(target&&guardMix>.3){left.frame=right.frame=8;}
+      if(contact&&!contact.blocked){const flinch=(1-clamp(contactAge/.26,0,1))*130;left.y+=flinch;right.y+=flinch;}
+      if(['defeated','lost'].includes(g.phase)){const fall=g.phase==='lost'?1:ease((g.clock-g.phaseStart)/.5);left.y+=fall*430;right.y+=fall*430;}
+      if(punching==='left'){drawHand('right',right);drawHand('left',left);}else{drawHand('left',left);drawHand('right',right);}
+      root.dataset.guard=String(guardMix>.5);
+    }
+    root.dataset.spriteEnemy=lastFrames.enemy;root.dataset.spriteHands=lastFrames.left+','+lastFrames.right;
+  }
+  resize();return {draw,resize,bindWorld,promise,prepare,prefetch,isReadyFor,get ready(){return ready;},get error(){return error;},get frames(){return {...lastFrames};},get cachedSheets(){return Object.keys(loaded).length;},handPose,captureHand:side=>lastPoses[side]?{...lastPoses[side]}:null};
+}
+
+(function GrammarSlamApp(){
+'use strict';
+const root=document.getElementById('gs');if(!root||root.dataset.ready==='1')return;
+const originalRoot=root.outerHTML;
+const originalCSS=document.getElementById('gs-style')?.textContent||Array.from(document.styleSheets||[]).map(sheet=>{try{return Array.from(sheet.cssRules).filter(rule=>rule.cssText.includes('#gs')).map(rule=>rule.cssText).join('\n');}catch(e){return '';}}).join('\n');
+const originalJS=document.getElementById('gs-code')?.textContent||(createGrammarCore.toString()+'\nconst GrammarCore=createGrammarCore();\n'+createBoxingControls.toString()+'\n'+createEnemyDirector.toString()+'\n'+createFightCamera.toString()+'\n'+createInkArt.toString()+'\nconst InkArt=createInkArt();\n'+createSpriteAssets.toString()+'\nconst SpriteAssets=createSpriteAssets();\n'+createSpriteRenderer.toString()+'\n('+GrammarSlamApp.toString()+')();');
+root.dataset.ready='1';
+const DEFAULT_PACK="# GRAMMAR SLAM — sentence pack v1\n# UTF-8. One one-liner per line. Lines beginning with # are comments.\n# Annotate an editable word as {correct|wrong~anotherWrong|short explanation}.\n# Correct and wrong forms must each be ONE word. Keep punctuation outside braces.\n# Each sentence needs at least one annotation. The game randomly corrupts\n# one or more annotated words, leaving the others correct. At least one error\n# appears in every line. BOTH blocks and fixes; LEFT or RIGHT confirms a correct word and advances.\n# After editing, use MENU > SOURCE & SENTENCES > IMPORT SENTENCES.\n#\n{You're|Your~Youre|You're means you are.} not ready for me.\n{Your|You're|Your shows possession.} last excuse just met its match.\n{Their|There~They're|Their shows possession.} best fighter is my warm-up.\n{They're|Their~There|They're means they are.} about {to|too~two|To introduces the verb learn.} learn some manners.\n{There|Their~They're|There refers to a place.} is no easy way out.\nThis city {belongs|belong|A singular subject takes belongs.} to the fearless.\nMy fists {have|has|The plural subject fists takes have.} {excellent|excellently|An adjective describes the noun timing.} timing.\nThe only thing you {lose|loose|Lose means fail to keep; loose means not tight.} is hope.\nI am {too|to~two|Too means more than enough here.} stubborn to fall.\nI came here {to|too~two|To introduces the verb win.} win.\n{It's|Its|It's means it is.} time to settle the score.\nThis city knows {its|it's|Its is the possessive form of it.} champion.\nYou {were|was|The subject you takes were.} warned about me.\nI {was|were|The singular subject I takes was.} born for this round.\nWe {are|is~am|The plural subject we takes are.} the last ones standing.\nHe {doesn't|don't|The singular subject he takes doesn't.} stand a chance.\nThey {don't|doesn't|The plural subject they takes don't.} make them like me.\nShe {has|have|The singular subject she takes has.} thunder in {her|she|Her is the possessive form before hands.} hands.\nEvery punch {counts|count|Every punch is singular, so use counts.} in this city.\nThese streets {remember|remembers|The plural subject streets takes remember.} my name.\nI hit {harder|hardest|Than introduces a comparison between two things.} than your excuses.\nI move {faster|fastest|Than calls for the comparative faster.} than {your|you're|Your shows possession.} shadow.\nYou picked the {wrong|wrongly|An adjective describes the noun opponent.} opponent.\nI fight {well|good|Use the adverb well to describe fight.} under pressure.\nMy aim is {better|best|Than calls for the comparative better.} than your plan.\n{Who's|Whose|Who's means who is.} next in line?\n{Whose|Who's|Whose asks about possession.} bright idea was this?\nYou {should|shoulds|A modal verb does not take an s ending.} have stayed home.\nI have {seen|saw|After have, use the past participle seen.} tougher mornings.\nYou {have|has|The subject you takes have.} {chosen|chose|After have, use the past participle chosen.} the wrong street.\nI have {written|wrote|After have, use the past participle written.} your final warning.\nYou have {broken|broke|After have, use the past participle broken.} the wrong rule.\nI {fought|fighted|The past tense of fight is fought.} my way here.\nI {came|comed|The past tense of come is came.} back for the crown.\nYesterday I {won|winned|The past tense of win is won.} without breaking a sweat.\nYou {threw|throwed|The past tense of throw is threw.} away your last chance.\nI have {beaten|beat|After have, use the past participle beaten.} every challenger here.\nNobody {gets|get|The singular subject nobody takes gets.} past these hands.\nEveryone {knows|know|The singular subject everyone takes knows.} how this ends.\nEach of these fighters {needs|need|The subject each is singular.} a better plan.\nOne of us {is|are|The subject one is singular.} leaving with the crown.\nThe champion {is|are|The singular subject champion takes is.} waiting for a challenger.\nBoth of my fists {are|is|The plural subject both fists takes are.} in agreement.\nNeither punch {misses|miss|The singular subject neither punch takes misses.} its mark.\nA champion {never|nevers|The adverb never does not take an s.} begs for mercy.\nI need {fewer|less|Fewer is used with countable plural nouns like words.} words and more action.\nYou have {less|fewer|Less is used with an uncountable noun like time.} time than you think.\nI am {an|a|Use an before the vowel sound in unstoppable.} {unstoppable|unstoppably|An adjective describes the noun force.} force.\nYou picked {a|an|Use a before the consonant sound in bad.} bad night to boast.\nI play by my {own|owns|Own is an adjective here, so it has no plural ending.} rules.\nThat belt {belongs|belong|The singular subject belt takes belongs.} to me.\nThese {are|is|These refers to more than one thing.} my kind of odds.\nThis {is|are|This refers to one thing.} where excuses end.\nThose {were|was|The plural subject those takes were.} your last brave words.\nI {know|knows|The subject I takes know.} how your story ends.\nShe {hits|hit|The singular subject she takes hits in the present tense.} harder than the headlines.\nThe referee {watches|watch|The singular subject referee takes watches.} every move.\nMy {patience|patients|Patience means the ability to wait calmly.} has a short fuse.\nI will {accept|except|Accept means receive or agree to.} your challenge.\nEveryone {except|accept|Except means excluding.} you saw that coming.\nMeet me {here|hear|Here refers to a place.} after sunset.\nCan you {hear|here|Hear means perceive sound.} the crowd now?\nI {knew|new|Knew is the past tense of know.} you would fold.\nThis is a {new|knew|New describes something recent or different.} kind of trouble.\nI will {break|brake|Break means damage or overcome; brake means slow down.} your winning streak.\nMy victory is {certain|certainly|Use an adjective after is to describe victory.}.\nMy hands {speak|speaks|The plural subject hands takes speak.} fluent thunder.\nThe last laugh {belongs|belong|The singular subject laugh takes belongs.} to me.\nYou can {run|ran|After the modal can, use the base form run.} from the bell.\nI will {stand|stood|After will, use the base form stand.} my ground.\nYou must {earn|earned|After must, use the base form earn.} that crown.\nShe can {fight|fights|After can, use the base form fight.} all night.\nMy {victory|victories|The verb is requires the singular noun victory here.} is already in the papers.\nThe {streets|street|The plural verb are needs a plural subject here.} are mine tonight.\nYour excuses {have|has|The plural subject excuses takes have.} {terrible|terribly|An adjective describes the noun footwork.} footwork.\nI am {ready|readily|An adjective follows am to describe the subject.} for the final round.\nI will finish this {quickly|quick|Use an adverb to describe the verb finish.}.\nYou {owe|owes|The subject you takes owe.} this city an apology.\nI am coming for {your|you're|Your shows possession of the title.} title.\n{You're|Your|You're means you are.} fighting on borrowed time.\nThe final word {is|are|The singular subject word takes is.} {mine|my|Mine is a possessive pronoun that can stand alone.}.\n";
+const BACKGROUND="assets/inkside-alley-hq.webp";
+const README="GRAMMAR SLAM 1.9 — SEPARATE ASSETS EDITION\n\nPLAY\nExtract the entire ZIP first. Open index.html in your browser.\nKeep index.html and its assets folder together. The game uses local image\nfiles and works offline. No installation or build step is needed to play.\nThe main menu reads FIGHT RHYTHM / 1.9.\n\nWHAT IS SEPARATE\nindex.html contains the game code and interface, approximately 150 KB.\nassets/ contains 58 full-resolution sprite sheets and four backgrounds.\nThe lossless WebP images are byte-for-byte identical to version 1.9's web\nartwork. No resizing, thumbnail substitution or quality reduction is used.\nThe total download is still around 85 MB because the artwork is unchanged.\nThis edition includes editable source and settings. The original PNG masters\nand face-reference images remain in the larger Full Project edition.\n\nCONTROLS\nLEFT / A / left half: punch and advance a correct highlighted word.\nRIGHT / D / right half: punch and fix a wrong word; then LEFT advances it.\nBOTH sides together or SPACE: defend against incoming attacks only.\nA block never fixes or advances a word. Wrong-hand punches trigger counters.\nOpponents also attack on their own probabilistic rhythms. Watch the cue.\nEscape pauses. Three rounds per opponent; 23 opponents and 69 rounds.\n\nEDIT THE SENTENCES\nEdit sentences.txt, then import it through GET THE PROJECT in the game.\nEach line uses {correct|wrong|explanation}; ~ separates wrong alternatives.\nThe supplied sentence pack is embedded as the offline fallback.\n\nEDIT ATTACKS, CAMERA OR CODE\ncombat.json contains individual opponent attack intervals, probabilities,\nwindups and pattern weights, plus camera zoom and parallax strengths.\nsrc/ contains the editable game code, CSS, interface and sprite metadata.\nAfter editing source/settings, rebuild this separated edition with:\n  python3 build.py --profile web\nOn Windows, use python in place of python3 if that is your Python command.\nThe builder only needs standard Python; it does not resize the images.\n\nOPTIONAL LOCAL SERVER\nDouble-clicking index.html is sufficient to play. Browser security rules can\nrestrict the in-game project/HTML export buttons when opening local files.\nFor those downloads, or automatic sentence-file loading, serve this folder:\n  python3 start-server.py\nIt opens a browser tab and prints its local address. Keep the terminal open.\nUse Ctrl+C to stop. It listens only on your own computer.\nFor hosting, upload index.html and the complete assets folder together.\n\nPHONE TILT\nEnable Tilt in the menu on a supported phone browser. HTTPS or an approved\nlocal secure context and motion permission may be needed. Reduced Motion\nswitches off the camera effects. No orientation data is sent anywhere.\n\nVARIANTS\nThis ZIP keeps artwork in external files. The Play edition packs the same\nart into a single large HTML file. The game rules and image quality match.\n";
+const COMBAT={"version":"1.9.0","description":"interval is seconds between attack checks; chance is probability 0..1 per check. All windups/recoveries are seconds. No checks happen between rounds.","camera":{"foregroundZoom":0.055,"backgroundZoom":0.025,"parallaxX":17,"parallaxY":7},"patterns":{"single":[{}],"double":[{},{"windup":0.34,"recovery":0.34}],"heavy":[{"windup":0.7,"recovery":0.45}],"feint":[{"windup":0.88,"recovery":0.34}],"rush":[{"windup":0.43},{"windup":0.32},{"windup":0.35,"recovery":0.4}]},"defaults":{"interval":2.4,"chance":0.5,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":70,"double":30}},"opponents":{"TYPO TONY":{"interval":2.4,"chance":0.5,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":70,"double":30}},"REDLINE ROXY":{"interval":1.95,"chance":0.55,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":50,"double":35,"feint":15}},"BRUCE LEE":{"interval":1.55,"chance":0.68,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":35,"double":45,"rush":20}},"BOND":{"interval":2.4,"chance":0.62,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":25,"feint":65,"double":10}},"CYRUS":{"interval":1.7,"chance":0.58,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"double":60,"rush":25,"single":15}},"CAPS LOCK":{"interval":3.1,"chance":0.7,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"heavy":80,"double":20}},"THE RUN-ON":{"interval":1.65,"chance":0.65,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"rush":75,"double":25}},"VAN DAMME":{"interval":2.05,"chance":0.64,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":30,"feint":35,"double":35}},"NORRIS":{"interval":2.35,"chance":0.72,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"heavy":55,"double":45}},"SEAGAL":{"interval":2.7,"chance":0.6,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"feint":55,"heavy":45}},"MISS SPELL":{"interval":1.9,"chance":0.56,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":35,"feint":40,"double":25}},"PAST TENSE":{"interval":2.8,"chance":0.67,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"feint":60,"double":40}},"KIM":{"interval":2.05,"chance":0.59,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":35,"double":65}},"MAMBA":{"interval":1.6,"chance":0.66,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"rush":35,"double":50,"feint":15}},"TRUMP":{"interval":3.0,"chance":0.69,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"heavy":70,"feint":30}},"VERGARA":{"interval":1.85,"chance":0.61,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":20,"double":50,"rush":30}},"THE CLAUSE":{"interval":2.55,"chance":0.74,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"feint":40,"heavy":45,"double":15}},"ROCKY REWRITE":{"interval":1.75,"chance":0.7,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"double":65,"heavy":35}},"TERMINATOR":{"interval":2.0,"chance":0.85,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"heavy":55,"double":30,"rush":15}},"MACHETE":{"interval":2.35,"chance":0.73,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"heavy":50,"feint":30,"double":20}},"WILLIS":{"interval":1.8,"chance":0.72,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"double":40,"feint":35,"rush":25}},"WOLF":{"interval":1.45,"chance":0.67,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"rush":55,"double":45}},"THE EDITOR":{"interval":1.6,"chance":0.78,"jitter":0.12,"grace":2.4,"windup":[0.4,0.54],"counterWindup":0.28,"recovery":0.28,"patterns":{"single":10,"double":35,"feint":30,"rush":25}}}};
+const $=id=>document.getElementById('gs-'+id);
+let packText=DEFAULT_PACK,templates=GrammarCore.parsePack(packText),preferences={sound:true,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,mode:'street'},best=0;
+try{const p=JSON.parse(localStorage.getItem('grammar-slam-settings')||'null');if(p&&typeof p==='object'){preferences.sound=p.sound!==false;preferences.motion=p.motion!==false;preferences.mode=p.mode==='arcade'?'arcade':'street';}const b=Number(localStorage.getItem('grammar-slam-best')||0);best=Number.isFinite(b)?Math.max(0,b):0;}catch(e){}
+const opponents=[{"name":"TYPO TONY","tag":"THE BACKSTREET BIG MOUTH","type":0,"stage":0,"rounds":3},{"name":"REDLINE ROXY","tag":"SHE NEVER MINCES WORDS","type":1,"stage":0,"rounds":3},{"name":"BRUCE LEE","tag":"BE WATER. HIT HARD.","type":5,"stage":0,"sprite":"brucelee","attack":"kick","rounds":3},{"name":"BOND","tag":"LICENSE TO CORRECT","type":8,"stage":0,"sprite":"bond","attack":"punch","rounds":3},{"name":"CYRUS","tag":"CAN'T STOP. WON'T STOP.","type":9,"stage":0,"sprite":"cyrus","attack":"punch","rounds":3},{"name":"CAPS LOCK","tag":"LOUD WORDS. HEAVY HANDS.","type":2,"stage":1,"rounds":3},{"name":"THE RUN-ON","tag":"NO BRAKES. NO COMMAS.","type":3,"stage":1,"rounds":3},{"name":"VAN DAMME","tag":"A SPLIT DECISION","type":6,"stage":1,"sprite":"vandam","attack":"kick","rounds":3},{"name":"NORRIS","tag":"THE RULES FOLLOW HIM","type":13,"stage":1,"sprite":"noris","attack":"punch","rounds":3},{"name":"SEAGAL","tag":"ABOVE THE CLAUSE","type":14,"stage":1,"sprite":"seagull","attack":"punch","rounds":3},{"name":"MISS SPELL","tag":"A SPELL YOU CAN BREAK","type":1,"stage":2,"rounds":3},{"name":"PAST TENSE","tag":"YOUR FUTURE LOOKS TENSE","type":0,"stage":2,"rounds":3},{"name":"KIM","tag":"THE FINAL COMEBACK","type":10,"stage":2,"sprite":"kim","attack":"punch","rounds":3},{"name":"MAMBA","tag":"SYNTAX WITH A STING","type":12,"stage":2,"sprite":"mamba","attack":"punch","rounds":3},{"name":"TRUMP","tag":"BIG WORDS. BIGGER SWINGS.","type":15,"stage":2,"sprite":"trump","attack":"punch","rounds":3},{"name":"VERGARA","tag":"NO SMALL TALK","type":16,"stage":2,"sprite":"vergara","attack":"punch","rounds":3},{"name":"THE CLAUSE","tag":"READ THE FINE PRINT","type":2,"stage":3,"rounds":3},{"name":"ROCKY REWRITE","tag":"BACK FOR ANOTHER DRAFT","type":4,"stage":3,"rounds":3},{"name":"TERMINATOR","tag":"I'LL BE GRAMMATICALLY BACK","type":7,"stage":3,"sprite":"arnold","attack":"punch","rounds":3},{"name":"MACHETE","tag":"CUT TO THE POINT","type":11,"stage":3,"sprite":"machete","attack":"punch","rounds":3},{"name":"WILLIS","tag":"OLD HABITS. HARD HITS.","type":17,"stage":3,"sprite":"wills","attack":"punch","rounds":3},{"name":"WOLF","tag":"NO MERCY FOR MISTAKES","type":18,"stage":3,"sprite":"wolf","attack":"punch","rounds":3},{"name":"THE EDITOR","tag":"THE FINAL WORD","type":3,"stage":3,"rounds":3}];
+const stages=['INKSIDE ALLEY','LAST STOP STATION','MIDNIGHT ROOFTOPS','THE RED PEN WAREHOUSE'];
+const g={phase:'home',modal:'home',paused:false,clock:0,phaseStart:0,round:0,lineIndex:0,lines:[],hp:6,score:0,combo:0,bestCombo:0,hits:0,fixes:0,misses:0,done:0,total:1,action:null,buffer:null,freeze:0,shake:0,flash:0,headX:0,headV:0,bodyX:0,bodyV:0,hitSide:1,particles:[],impactAge:10,impactX:800,impactY:350,feedbackUntil:0,call:null,pressureStart:0,seed:0,returnModal:'home',completed:false,deck:[],checkpoint:null,boutSeed:1,firstLesson:true};
+let displayNow=0,last=0,raf=0,worldCache={},canvas=$('effects'),ctx=canvas.getContext('2d'),lastHud='',announcement='',bouts=[],size={w:1600,h:900,dpr:1},exportBusy=false;
+const camera=createFightCamera(COMBAT.camera);
+const sprites=createSpriteRenderer({root,g,preferences,camera});
+g.queue=[];g.arms={};g.roundsCompleted=0;g.bellEvents=[];g.guardUntil=0;g.blocks=0;g.damageTaken=0;g.enemyAttack=null;g.enemyContact=null;
+const enemy=createEnemyDirector(COMBAT,()=>g.enemyRandom?g.enemyRandom():.5);
+const controls=createBoxingControls({onInput:input,onCancel:cancelGesture,onGuard:on=>{g.guarding=on;root.classList.toggle('gs-guarding',on);}});
+const format=n=>Math.max(0,Math.floor(n)).toLocaleString('en-US').padStart(6,'0');
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const ease=n=>1-Math.pow(1-clamp(n,0,1),3);
+const mix=(a,b,t)=>a+(b-a)*t;
+const visualRandom=GrammarCore.rng(0x51a7cafe);
+function setAttr(el,k,v){if(el)el.setAttribute(k,v);}
+function saveSettings(){try{localStorage.setItem('grammar-slam-settings',JSON.stringify(preferences));}catch(e){}syncPreferences();}
+function recordBest(){if(g.score>best){best=g.score;try{localStorage.setItem('grammar-slam-best',String(best));}catch(e){}}$('best').textContent=format(best);}
+function say(s){if(s!==announcement){announcement=s;$('announcer').textContent=s;}}
+function syncPreferences(){root.classList.toggle('gs-reduced',!preferences.motion);$('home-sound').textContent=$('sound').textContent=preferences.sound?'SOUND ON':'SOUND OFF';$('home-sound').setAttribute('aria-pressed',String(preferences.sound));$('sound').setAttribute('aria-pressed',String(preferences.sound));$('motion').textContent=preferences.motion?'MOTION FULL':'MOTION REDUCED';$('motion').setAttribute('aria-pressed',String(preferences.motion));$('mode').textContent='MODE: '+preferences.mode.toUpperCase();$('mode-description').textContent=preferences.mode==='street'?'Street: no word timer. Watch the opponent and block incoming attacks.':'Arcade: 8 seconds per decision, plus opponent attacks. Block the counter if time runs out.';$('pressure').style.opacity=preferences.mode==='arcade'&&g.phase==='playing'&&!g.modal?'1':'0';if(AudioEngine.master)AudioEngine.master.gain.setTargetAtTime(preferences.sound&&!g.paused?0.58:0,AudioEngine.context.currentTime,.08);}
+const AudioEngine={
+ context:null,master:null,noiseBuffer:null,nextBeat:0,beat:0,
+ unlock(){if(!preferences.sound)return;try{if(!this.context){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.context=new AC();this.master=this.context.createGain();this.master.gain.value=.58;const compressor=this.context.createDynamicsCompressor();compressor.threshold.value=-14;compressor.ratio.value=5;this.master.connect(compressor);compressor.connect(this.context.destination);const b=this.context.createBuffer(1,this.context.sampleRate*.35,this.context.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noiseBuffer=b;this.nextBeat=this.context.currentTime+.1;}if(this.context.state==='suspended')this.context.resume().catch(()=>{});}catch(e){}},
+ tone(freq,end,duration,gain=.2,type='triangle',delay=0){const ac=this.context;if(!ac||!preferences.sound||g.paused)return;try{let t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(Math.max(20,freq),t);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+duration);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),t+.004);v.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(v);v.connect(this.master);o.start(t);o.stop(t+duration+.02);}catch(e){}},
+ noise(duration=.08,gain=.13,freq=1800,delay=0){const ac=this.context;if(!ac||!this.noiseBuffer||!preferences.sound||g.paused)return;try{const t=ac.currentTime+delay,s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=this.noiseBuffer;f.type='bandpass';f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(Math.max(100,freq/3),t+duration);f.Q.value=.7;v.gain.setValueAtTime(gain,t);v.gain.exponentialRampToValueAtTime(.0001,t+duration);s.connect(f);f.connect(v);v.connect(this.master);s.start(t);s.stop(t+duration+.01);}catch(e){}},
+ swoosh(side){this.noise(.1,.1,side==='left'?1100:1600);},
+ impact(kind,finisher=false){this.tone(finisher?145:kind==='counter'?100:175,finisher?26:48,finisher?.33:.17,finisher?.5:.31,'triangle');this.noise(finisher?.18:.09,finisher?.33:.24,kind==='fix'?2400:1500);if(kind==='fix'||kind==='block'){this.noise(.08,.20,850);this.tone(230,120,.10,.11,'triangle');this.tone(440,660,.06,.06,'square',.035);this.tone(660,880,.08,.04,'triangle',.09);}if(kind==='counter')this.tone(92,60,.19,.1,'sawtooth',.02);if(finisher){this.tone(660,330,.23,.08,'square',.1);this.tone(220,41,.5,.14,'sine',.1);}},
+ tick(){if(!this.context||!preferences.sound||g.paused||g.phase!=='playing')return;const now=this.context.currentTime;if(this.nextBeat<now-.5)this.nextBeat=now+.04;if(now<this.nextBeat)return;const delay=Math.max(0,this.nextBeat-now);const notes=[55,55,65.4,55,82.4,73.4,65.4,49];this.tone(notes[this.beat%8],notes[this.beat%8],.15,.028,'triangle',delay);if(this.beat%2===0)this.tone(76,35,.12,.055,'sine',delay);else this.noise(.035,.026,4300,delay);this.beat++;this.nextBeat+=.31;},
+ bell(strikes=1,reason='round-start'){
+  g.bellEvents.push({bout:g.round+1,round:g.lineIndex+1,strikes,reason,time:g.clock});
+  // Inharmonic partials and a short clapper make a metallic boxing-ring bell.
+  const partials=[[617,1,1.6],[1007,.66,1.3],[1393,.38,1.15],[1909,.24,.95],[2563,.14,.72],[3419,.08,.50]];
+  for(let strike=0;strike<strikes;strike++){
+   const delay=strike*.235,force=strike===0?1:.9;
+   for(const [frequency,gain,decay] of partials)this.tone(frequency,frequency*.998,decay,.13*gain*force,'sine',delay);
+   this.noise(.018,.065*force,5400,delay);
+  }
+ }
+
+};
+function world(stage=0,type=0){
+ const background=stage===0?BACKGROUND:SpriteAssets.backgrounds?.[stage-1]?.data||BACKGROUND;
+ $('world').innerHTML=InkArt.defs()+'<g id="gs-scenery">'+InkArt.backdrop(stage,background)+'</g><g id="gs-atmosphere"></g><g id="gs-enemy"></g><g id="gs-speedlines"></g><g id="gs-impact" opacity="0"></g>';
+ sprites.bindWorld();
+ ['enemy','scenery','atmosphere','impact','speedlines'].forEach(k=>worldCache[k]=$(k));
+ g.headX=g.headV=g.bodyX=g.bodyV=0;
+ let atmospheric='';
+ for(let i=0;i<14;i++)atmospheric+='<circle cx="'+(80+i*109)+'" cy="'+(150+(i*103)%580)+'" r="'+(1+i%3)+'" fill="'+(stage===0?'#ffd288':'#a2d6d0')+'" opacity=".3"/>';
+ worldCache.atmosphere.innerHTML=atmospheric;
+}
+function showUI(on){$('hud').hidden=$('hitzones').hidden=$('sentence-panel').hidden=!on;if(!on){$('feedback').textContent='';$('combo').style.opacity='0';$('pressure-label').textContent='';}}
+function showModal(name){controls.clear();g.guardUntil=0;g.queue=[];g.modal=name;g.paused=!!name&&name!=='home';['home','pause','help','source','results'].forEach(k=>$(k).hidden=name!==k);$('version').hidden=name!=='home';$('hitzones').hidden=!!name||!['playing','intro','rounddown','getup','ko'].includes(g.phase);if(name){g.buffer=null;g.call=null;$('call').style.opacity='0';requestAnimationFrame(()=>{const btn=$(name).querySelector('button');if(btn)btn.focus({preventScroll:true});});}else if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.gs-overlay'))document.activeElement.blur();syncPreferences();}
+function home(){enemy.stop();g.enemyAttack=null;g.enemyContact=null;camera.calibrate();sprites.prepare({type:0});g.phase='home';g.action=null;g.arms={};g.queue=[];g.buffer=null;g.particles=[];g.call=null;g.shake=0;g.flash=0;g.impactAge=10;world(0,0);showUI(false);showModal('home');$('pack-count').textContent=templates.length;recordBest();}
+function pause(){if(['playing','intro','rounddown','getup','ko'].includes(g.phase)&&!g.modal)showModal('pause');}
+function resume(){if(g.modal==='pause'){camera.calibrate();showModal(null);AudioEngine.unlock();AudioEngine.nextBeat=0;}}
+function openHelp(){g.returnModal=g.modal||'pause';showModal('help');}
+function openSource(){g.returnModal=g.modal||'pause';showModal('source');$('pack-status').textContent=templates.length+' one-liners loaded. Downloads include every asset; no external dependencies.';}
+function closeSubmenu(){showModal(g.returnModal||'home');}
+function feedback(text,ttl=2.2){$('feedback').textContent=text;g.feedbackUntil=g.clock+ttl;}
+function call(text,duration=.7){g.call={text,start:g.clock,duration};$('call').textContent=text;}
+function startRun(){
+ if(!sprites.ready){feedback('Loading the fighters…',2);return;}
+ AudioEngine.unlock();
+ let seed=Date.now()>>>0;try{const a=new Uint32Array(1);crypto.getRandomValues(a);seed=a[0];}catch(e){}
+ g.seed=seed;g.random=GrammarCore.rng(seed);
+ const deck=GrammarCore.shuffle(templates,g.random);let cursor=0;
+ bouts=opponents.map((op,i)=>{let list=[];for(let j=0;j<op.rounds;j++){if(i===0&&j===0)list.push(templates[0]);else{let t=deck[cursor++%deck.length];if(templates.length>1&&t===templates[0]&&i===0)t=deck[cursor++%deck.length];list.push(t);}}return {op,templates:list,seed:Math.floor(g.random()*0xffffffff)};});
+ Object.assign(g,{score:0,combo:0,bestCombo:0,hits:0,fixes:0,misses:0,hp:6,round:0,completed:false,roundsCompleted:0,bellEvents:[],blocks:0,damageTaken:0,firstLesson:packText===DEFAULT_PACK,particles:[]});beginBout(0);
+}
+function beginBout(round,retry=false){
+ enemy.stop();g.enemyAttack=null;g.enemyContact=null;g.guardUntil=0;camera.calibrate();
+ g.round=round;g.op=bouts[round].op;g.boutSeed=bouts[round].seed;
+ if(!retry)g.checkpoint={score:g.score,hits:g.hits,fixes:g.fixes,misses:g.misses,bestCombo:g.bestCombo,combo:g.combo,roundsCompleted:g.roundsCompleted,blocks:g.blocks,damageTaken:g.damageTaken};
+ const random=GrammarCore.rng(g.boutSeed);
+ g.lines=bouts[round].templates.map((t,j)=>GrammarCore.makeLine(t,random,round===0&&j===0&&g.firstLesson));
+ g.lineIndex=0;g.line=g.lines[0];g.done=0;g.total=g.line.actions;g.action=null;g.buffer=null;g.arms={};g.queue=[];g.freeze=0;g.shake=0;g.flash=0;g.phase='intro';g.phaseStart=g.clock;g.introFight=false;g.endBellFired=false;g.roundStartBellFired=false;g.boutMisses=g.misses;g.pressureStart=g.clock;g.impactAge=10;
+ sprites.prepare(g.op);world(g.op.stage,g.op.type);showUI(true);showModal(null);$('location').textContent=stages[g.op.stage];$('bout').textContent='BOUT '+String(round+1).padStart(2,'0')+' / '+String(opponents.length).padStart(2,'0');$('name').textContent=g.op.name;renderWords();updateHUD(true);call('ROUND 1 / 3',.85);feedback(g.op.tag,1.1);say(g.op.name+'. Round one of three.');
+}
+function renderWords(){
+ const row=$('words');row.replaceChildren();
+ g.line.words.forEach((w,i)=>{const span=document.createElement('span');span.className='gs-word'+(i===g.line.index?' active':'')+(w.passed?' passed':'')+(w.fixed?' fixed':'');span.dataset.index=i;Array.from(w.text).forEach(letter=>{const l=document.createElement('span');l.className='gs-letter';l.textContent=letter;span.appendChild(l);});row.appendChild(span);});
+ $('line-label').textContent='ROUND '+(g.lineIndex+1)+' / '+g.lines.length+' · READ IT. MEAN IT.';$('word-count').textContent='WORD '+String(Math.min(g.line.index+1,g.line.words.length)).padStart(2,'0')+' / '+String(g.line.words.length).padStart(2,'0');
+ row.setAttribute('aria-label',g.line.words.map(w=>w.text).join(' ')+'. Selected word: '+(g.line.words[g.line.index]?.text||'line complete'));
+}
+function ripple(kind,index){
+ if(!preferences.motion)return;
+ const words=Array.from($('words').children);
+ words.forEach((w,i)=>Array.from(w.children).forEach((l,j)=>{if(!l.animate)return;const power=i===index?1:.35;const s=(i+j)%2?1:-1;let y=kind==='counter'?12:-17;try{l.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate('+(s*5*power)+'px,'+(y*power)+'px) rotate('+(s*8*power)+'deg)',offset:.24},{transform:'translate(0,3px) rotate('+(-s*3*power)+'deg)',offset:.67},{transform:'translate(0,0) rotate(0)'}],{duration:360+Math.abs(i-index)*25,delay:Math.min(95,Math.abs(i-index)*18+j*7),easing:'cubic-bezier(.2,.8,.3,1)'});}catch(e){}}));
+}
+function updateHUD(force=false){
+ const key=[g.hp,g.score,g.combo,g.done,g.total,g.phase,g.modal,g.lineIndex].join('|');if(!force&&key===lastHud)return;lastHud=key;
+ $('lives').replaceChildren();for(let i=0;i<6;i++){const life=document.createElement('span');life.className='gs-life'+(i>=g.hp?' off':'');$('lives').appendChild(life);}$('lives').setAttribute('aria-label',g.hp+' of 6 health remaining');
+ $('score').textContent=format(g.score);$('mult').textContent='×'+(1+Math.floor(g.combo/8));const stamina=Math.max(0,Math.round(100*(1-g.done/g.total)));$('enemy-fill').style.width=stamina+'%';$('stamina').setAttribute('aria-valuenow',String(stamina));
+ $('rounds').replaceChildren();for(let i=0;i<3;i++){const pip=document.createElement('span');pip.className=i<g.lineIndex?'won':i===g.lineIndex?'active':'';$('rounds').appendChild(pip);}$('rounds').setAttribute('aria-label','Round '+(g.lineIndex+1)+' of 3');$('damage').textContent=['FRESH','BRUISED','BATTERED'][g.lineIndex]||'FRESH';
+ $('combo-n').textContent=g.combo;$('combo-name').textContent=g.combo>=24?'FLAWLESS FURY':g.combo>=16?'WORD ASSASSIN':g.combo>=8?'SYNTAX SAVAGE':'CLEAN WORK';$('combo').style.opacity=g.combo>=3&&!g.modal?'1':'0';
+}
+function animateButton(side){for(const name of side==='block'?['left','right']:[side]){const b=$(name);b.classList.add('is-hit');setTimeout(()=>b.classList.remove('is-hit'),130);}}
+function cancelGesture(side,id){
+ g.queue=g.queue.filter(item=>item.id!==id);
+ if(g.action?.gestureId===id&&!g.action.hit){g.action=null;delete g.arms[side];}
+}
+function beginAction(side,gesture={}){
+ const decision=GrammarCore.decide(g.line,side);if(['complete','defend'].includes(decision.kind))return;
+ g.action={kind:decision.kind,side,decision,start:g.clock,duration:.225,impactAt:.060,hit:false,gestureId:gesture.id};
+ g.pressureStart=g.clock;g.freeze=0;
+ g.arms[side]={start:g.clock,duration:.225,from:sprites.captureHand(side)};
+ AudioEngine.swoosh(side);
+}
+function input(side,gesture={}){
+ if(g.modal){if(g.modal==='home'&&side!=='block'){startRun();return;}if(g.modal==='results'){if(side!=='block')nextFight();return;}return;}
+ if(g.phase!=='playing')return;
+ AudioEngine.unlock();animateButton(side);g.freeze=0;
+ if(side==='block'){
+  // A chord is defense only. Cancel provisional single input before contact.
+  if(g.action&&!g.action.hit)g.action=null;
+  g.arms={};g.queue=[];g.guardUntil=Math.max(g.guardUntil,g.clock+.27);
+  return;
+ }
+ if(g.guarding)return;
+ const current=g.action;
+ if(current){
+  if(current.hit){g.action=null;beginAction(side,gesture);return;}
+  if(g.queue.length<8)g.queue.push({side,...gesture});return;
+ }
+ beginAction(side,gesture);
+}
+function armEnemy(){
+ g.enemyRandom=GrammarCore.rng((g.boutSeed^Math.imul(g.lineIndex+1,0x9e3779b9))>>>0);
+ enemy.reset(g.clock,g.op.name,g.lineIndex);g.enemyAttack=null;g.enemyContact=null;g.guardUntil=0;camera.calibrate();
+}
+function requestCounter(reason){
+ enemy.counter(g.clock,reason);g.enemyAttack=enemy.active;
+}
+function counterTimeout(){
+ if(!g.line.words[g.line.index])return;
+ g.misses++;g.combo=0;g.queue=[];g.pressureStart=g.clock;
+ feedback('Too slow. Guard the counter, then choose LEFT or RIGHT.',2.6);requestCounter('timeout');
+}
+function enemyContact(attack){
+ if(g.phase!=='playing')return;
+ const blocked=g.guarding||g.clock<=g.guardUntil;
+ g.enemyContact={start:g.clock,blocked,side:attack.side};g.hitSide=attack.side==='left'?1:-1;
+ g.shake=preferences.motion?(blocked?7:18):0;g.flash=preferences.motion?(blocked?.12:.30):.04;
+ g.flashKind=blocked?'block':'counter';
+ if(blocked){
+  g.blocks++;spawnImpact('block',800,520,'',false);AudioEngine.impact('block');
+  feedback('BLOCKED! WORD UNCHANGED. KEEP READING.',1.1);say('Attack blocked. '+g.hp+' health.');
+ }else{
+  g.hp=Math.max(0,g.hp-1);g.damageTaken++;g.combo=0;
+  spawnImpact('counter',800,540,'!',false);ripple('counter',g.line.index);AudioEngine.impact('counter');
+  const text=attack.reason==='needs-fix'?'Mistake! RIGHT punch fixes, then LEFT advances.':attack.reason==='already-correct'?'That word is correct. Use LEFT to advance.':attack.reason==='timeout'?'Time ran out. Keep your guard up.':'Incoming '+(g.op.attack==='kick'?'kick':'punch')+' landed. BOTH or SPACE to block.';
+  feedback(text,2.8);say((g.op.attack==='kick'?'Kick. ':'Punch. ')+g.hp+' health. '+text);
+  if(preferences.motion&&navigator.vibrate)try{navigator.vibrate([35,25,20]);}catch(e){}
+  if(!g.hp){enemy.stop();g.enemyAttack=null;g.action=null;g.queue=[];controls.clear();g.guardUntil=0;g.phase='defeated';g.phaseStart=g.clock;call('KNOCKED OUT.',1.05);}
+ }
+ updateHUD();
+}
+function spawnImpact(kind,x,y,word,finisher=false){
+ const left=g.hitSide;const count=preferences.motion?(finisher?42:25):7;
+ for(let i=0;i<count;i++){const a=visualRandom()*Math.PI*2,speed=(150+visualRandom()*490)*(finisher?1.3:1),type=i<Math.min(8,word.length)?'letter':i%3?'dash':'chip';
+ g.particles.push({x:x+(visualRandom()-.5)*45,y:y+(visualRandom()-.5)*38,vx:Math.cos(a)*speed+left*90,vy:Math.sin(a)*speed-160,life:.28+visualRandom()*.65,max:1,rot:visualRandom()*6.2,spin:(visualRandom()-.5)*15,size:7+visualRandom()*14,type,char:word[i%word.length]||'!',color:kind==='counter'?'#ef6d61':['fix','block'].includes(kind)?'#8fe9d0':'#ffe6a4'});}
+ g.particles.push({x:x+left*55,y:y-42,vx:left*110,vy:-85,life:.53,max:.53,rot:left*-.09,spin:0,size:finisher?100:kind==='fix'?52:66,type:'label',char:finisher?'K.O.!':kind==='counter'?'Oof!':kind==='block'?'BLOCK!':kind==='fix'?'FIXED!':['KRAK!','THWACK!','BAM!','POW!'][Math.floor(visualRandom()*4)],color:kind==='counter'?'#f3786c':['fix','block'].includes(kind)?'#8fe9d0':'#ffd077'});
+ g.impactAge=0;g.impactX=x;g.impactY=y;
+ let pts=[];for(let i=0;i<24;i++){let a=i*Math.PI/12,r=(i%2?37:93)*(finisher?1.3:1)*(0.85+visualRandom()*.3);pts.push((Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r).toFixed(1));}
+ worldCache.impact.innerHTML='<polygon points="'+pts.join(' ')+'" fill="'+(['fix','block'].includes(kind)?'#aff7d9':'#ffe2a1')+'" stroke="#111522" stroke-width="6"/><polygon points="0,-39 12,-11 43,0 12,9 0,40 -12,10 -39,0 -12,-10" fill="#fff4cf"/>';
+ if(preferences.motion){let lines='';for(let i=0;i<14;i++){const a=i*Math.PI/7+.1,rx=710,ry=360,xx=800+Math.cos(a)*rx,yy=470+Math.sin(a)*ry;lines+='<path d="M'+xx+' '+yy+'L'+(800+Math.cos(a)*rx*.68)+' '+(470+Math.sin(a)*ry*.68)+'" stroke="#ffe4b6" stroke-width="'+(2+i%3)+'" opacity=".45"/>';}worldCache.speedlines.innerHTML=lines;}
+}
+function impact(action){
+ const d=action.decision;action.hit=true;
+ if(action.kind==='counter'){
+  g.misses++;g.combo=0;g.queue=[];g.pressureStart=g.clock;
+  feedback(d.reason==='needs-fix'?'WRONG HAND. RIGHT fixes a mistake. BLOCK THE COUNTER!':'CORRECT WORD. LEFT advances. BLOCK THE COUNTER!',2.6);
+  ripple('counter',g.line.index);requestCounter(d.reason);updateHUD();return;
+ }
+ const finisher=action.kind==='strike'&&g.line.index===g.line.words.length-1;
+ g.hitSide=action.side==='left'?1:-1;g.shake=preferences.motion?(finisher?22:10):0;g.flash=preferences.motion?(finisher?.56:.22):.06;g.flashKind=action.kind;
+ g.freeze=preferences.motion?(finisher?.075:.012):0;
+ const currentText=d.word.text;
+ if(!GrammarCore.apply(g.line,d))return;
+ g.combo++;g.bestCombo=Math.max(g.bestCombo,g.combo);g.done++;
+ const mult=1+Math.floor((g.combo-1)/8);g.score+=(action.kind==='fix'?75:100)*mult;
+ g.headV+=g.hitSide*1240;g.bodyV+=g.hitSide*420;
+ spawnImpact(action.kind,800+g.hitSide*45,430,currentText,finisher);AudioEngine.impact(action.kind,finisher);
+ if(action.kind==='fix'){
+  g.fixes++;renderWords();feedback('FIXED! '+currentText+' → '+d.word.correct+' · '+d.word.rule+' LEFT to advance.',2.7);ripple('fix',d.index);
+  say('Fixed to '+d.word.correct+'. '+d.word.rule+' Left to advance.');
+ }else{
+  g.hits++;renderWords();ripple('strike',d.index);
+  if(g.line.index>=g.line.words.length)finishRound();
+  else{if(g.feedbackUntil<g.clock+.7)$('feedback').textContent='';say('Selected word: '+g.line.words[g.line.index].text);}
+ }
+ if(preferences.motion&&navigator.vibrate)try{navigator.vibrate(finisher?50:15);}catch(e){}
+ updateHUD();
+}
+function finishRound(){
+ enemy.stop();g.enemyAttack=null;g.guardUntil=0;
+ g.roundsCompleted++;g.phase=g.lineIndex===g.lines.length-1?'ko':'rounddown';
+ g.phaseStart=g.clock;g.endBellFired=false;g.queue=[];g.buffer=null;controls.clear();
+ call(g.phase==='ko'?'FULL STOP.':'DOWN!',1.05);
+ feedback(g.phase==='ko'?'THREE ROUNDS. OPPONENT SILENCED.':'ROUND '+(g.lineIndex+1)+' CLEARED. THE BELL IS COMING.',2);
+ say(g.op.name+' is down. Round '+(g.lineIndex+1)+' complete.');
+}
+function beginNextRound(){
+ g.lineIndex++;g.line=g.lines[g.lineIndex];g.done=0;g.total=g.line.actions;
+ enemy.stop();g.enemyAttack=null;g.enemyContact=null;g.guardUntil=0;camera.calibrate();
+ g.phase='getup';g.phaseStart=g.clock;g.action=null;g.arms={};g.queue=[];g.buffer=null;
+ g.headX=g.headV=g.bodyX=g.bodyV=0;g.freeze=0;g.shake=0;g.flash=0;g.impactAge=10;
+ g.roundStartBellFired=false;controls.clear();renderWords();updateHUD(true);
+ call('ROUND '+(g.lineIndex+1)+' / 3',.80);
+ feedback(g.lineIndex===1?'BACK UP. NOW BRUISED.':'BACK UP. BATTERED. FINAL ROUND.',1.4);
+ say(g.op.name+' gets back up. '+(g.lineIndex===1?'Bruised.':'Heavily bruised.')+' Round '+(g.lineIndex+1)+' of three.');
+}
+function finishBout(won){
+ enemy.stop();g.enemyAttack=null;g.guardUntil=0;
+ if(won&&g.round+1<bouts.length)sprites.prefetch(bouts[g.round+1].op);
+ recordBest();const total=g.hits+g.fixes+g.misses,acc=total?Math.round((g.hits+g.fixes)/total*100):100;
+ if(won){g.hp=Math.min(6,g.hp+1);const clean=g.misses===g.boutMisses;g.score+=clean?800:300;g.completed=g.round===opponents.length-1;g.phase=g.completed?'won':'between';$('result-kicker').textContent=g.completed?'ALL '+opponents.length+' BOUTS CLEARED':'BOUT '+String(g.round+1).padStart(2,'0')+' CLEAR · +1 HEALTH';$('result-title').textContent=g.completed?'YOU OWN THE STREET.':'FULL STOP.';$('result-message').textContent=g.completed?'Every sentence settled. Every challenger silenced.':g.op.name+' is down. '+(clean?'A clean fight. +800 points.':'You kept your nerve. +300 points.');$('next').textContent=g.completed?'RUN IT BACK':'NEXT FIGHT · RIGHT';$('grade').textContent=acc>=98?'S':acc>=90?'A':acc>=78?'B':'C';}
+ else{g.phase='lost';$('result-kicker').textContent='BOUT '+String(g.round+1).padStart(2,'0')+' · DOWN, NOT DONE';$('result-title').textContent='GET BACK UP.';$('result-message').textContent='Rematch the same opponent and sentences with full health. Your score returns to the start of this bout.';$('next').textContent='REMATCH · RIGHT';$('grade').textContent='KO';}
+ recordBest();$('result-score').textContent=format(g.score);$('result-accuracy').textContent=acc+'%';$('result-combo').textContent=g.bestCombo;g.action=null;g.buffer=null;showModal('results');say(won?'Bout won. '+(g.completed?'Campaign complete.':'Right for next fight.'):'Knocked out. Right for a rematch.');
+}
+function nextFight(){if(g.modal!=='results')return;AudioEngine.unlock();if(g.phase==='lost'){Object.assign(g,g.checkpoint);g.hp=6;beginBout(g.round,true);}else if(g.completed)startRun();else beginBout(g.round+1);}
+function update(dt){
+ controls.tick(dt);
+ if(g.modal||g.phase==='home')return;
+ if(g.phase==='intro'&&!sprites.isReadyFor(g.op))return;
+ g.freeze=Math.max(0,g.freeze-dt);
+ g.clock+=dt;
+ g.shake*=Math.exp(-17*dt);g.flash*=Math.exp(-19*dt);g.impactAge+=dt;
+ g.headV+=(-170*g.headX-15*g.headV)*dt;g.headX+=g.headV*dt;
+ g.bodyV+=(-120*g.bodyX-17*g.bodyV)*dt;g.bodyX+=g.bodyV*dt;
+ if(g.action){
+  const action=g.action,age=g.clock-action.start;
+  if(!action.hit&&age>=action.impactAt)impact(action);
+  if(g.action===action&&action.hit&&g.queue.length&&g.phase==='playing'){
+   const next=g.queue.shift();g.action=null;beginAction(next.side,next);
+  }else if(g.action===action&&age>=action.duration){g.action=null;g.pressureStart=g.clock;}
+ }
+ if(g.phase==='intro'){const age=g.clock-g.phaseStart;if(age>.86&&!g.introFight){g.introFight=true;call('FIGHT!',.48);AudioEngine.bell(1,'round-start');}if(age>1.38){g.phase='playing';g.pressureStart=g.clock;armEnemy();if(g.firstLesson&&g.round===0&&g.lineIndex===0)feedback('“Your” should be “You’re”. RIGHT fixes. LEFT advances. BOTH / SPACE blocks.',7);else feedback('LEFT ADVANCES. RIGHT FIXES. BOTH / SPACE DEFENDS.',2.4);}}
+ if(['rounddown','ko'].includes(g.phase)){
+  const age=g.clock-g.phaseStart;
+  if(age>=.42&&!g.endBellFired){g.endBellFired=true;AudioEngine.bell(3,'round-end');feedback(g.phase==='ko'?'DING. DING. DING. BOUT OVER.':'DING. DING. DING. ROUND '+(g.lineIndex+1)+' CLEAR.',1.6);}
+  if(g.phase==='rounddown'&&age>=2.05)beginNextRound();
+  else if(g.phase==='ko'&&age>=2.05)finishBout(true);
+ }
+ if(g.phase==='getup'){
+  const age=g.clock-g.phaseStart;
+  if(age>=.88&&!g.roundStartBellFired){g.roundStartBellFired=true;AudioEngine.bell(1,'round-start');call('FIGHT!',.38);}
+  if(age>=1.22){controls.clear();g.phase='playing';g.pressureStart=g.clock;armEnemy();feedback('ROUND '+(g.lineIndex+1)+' / 3. KEEP YOUR GUARD UP.',1.6);}
+ }
+ if(g.phase==='defeated'&&g.clock-g.phaseStart>1.2)finishBout(false);
+ if(g.phase==='playing'){g.enemyAttack=enemy.tick(g.clock,enemyContact);if(!g.action&&preferences.mode==='arcade'&&g.clock-g.pressureStart>8)counterTimeout();}
+ if(g.feedbackUntil<g.clock&&g.phase==='playing')$('feedback').textContent='';
+ AudioEngine.tick();
+}
+
+function drawParticles(dt){
+ ctx.clearRect(0,0,1600,900);
+ const active=!g.modal;const step=active&&g.freeze<=0?dt:0;
+ for(let i=g.particles.length-1;i>=0;i--){let p=g.particles[i];p.life-=step;if(p.life<=0){g.particles.splice(i,1);continue;}p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=700*step;p.rot+=p.spin*step;
+ ctx.save();ctx.globalAlpha=Math.min(1,p.life*3);ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.strokeStyle='#111522';
+ if(p.type==='letter'||p.type==='label'){ctx.font='italic 900 '+p.size+'px Impact,Arial,sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=p.type==='label'?8:4;ctx.strokeText(p.char,0,0);ctx.fillText(p.char,0,0);}
+ else if(p.type==='dash'){ctx.fillRect(-p.size/2,-2,p.size,4);}
+ else{ctx.beginPath();ctx.moveTo(0,-p.size);ctx.lineTo(p.size*.55,0);ctx.lineTo(0,p.size*.6);ctx.lineTo(-p.size*.55,0);ctx.closePath();ctx.fill();ctx.lineWidth=2;ctx.stroke();}
+ ctx.restore();
+ }
+}
+function render(dt){
+ let shakeX=0,shakeY=0;
+ if(preferences.motion&&!g.modal&&g.shake>.1){shakeX=(visualRandom()-.5)*g.shake;shakeY=(visualRandom()-.5)*g.shake*.8;}
+ const view=camera.step(dt,g.phase==='playing'||g.phase==='defeated',preferences.motion,shakeX,shakeY);
+ $('world').style.transform='none';setAttr(worldCache.scenery,'transform',view.far.svg);setAttr(worldCache.atmosphere,'transform',view.far.svg);
+ canvas.style.transform=view.near.css;
+ root.dataset.camera=String(view.near.scale.toFixed(4));root.dataset.backgroundCamera=String(view.far.scale.toFixed(4));
+ const incoming=g.phase==='playing'&&!g.modal&&g.enemyAttack&&!g.enemyAttack.hit;
+ const warning=$('attack-cue');warning.hidden=!incoming;
+ if(incoming){const attack=g.enemyAttack,remaining=Math.max(0,attack.impactAt-(g.clock-attack.start));warning.textContent=(g.op.attack==='kick'?'KICK':'PUNCH')+' INCOMING · BOTH / SPACE';warning.style.setProperty('--gs-windup',String(1-remaining/attack.impactAt));}
+ root.dataset.enemyAttack=incoming?g.enemyAttack.pattern:'idle';
+ $('flash').style.opacity=String(g.flash);
+ $('flash').style.background=g.flashKind==='counter'?'#ea645c':g.flashKind==='block'?'#8fe9d0':'#fff3cd';
+ sprites.draw(dt);root.dataset.queueDepth=String(g.queue.length);root.dataset.phase=g.phase;root.dataset.round=String(g.lineIndex+1);
+ const fade=clamp(1-g.impactAge/.22,0,1);
+ setAttr(worldCache.impact,'opacity',fade);
+ setAttr(worldCache.impact,'transform','translate('+g.impactX+' '+g.impactY+') rotate('+(g.impactAge*70*g.hitSide)+') scale('+(1+g.impactAge*1.6)+')');
+ setAttr(worldCache.speedlines,'opacity',fade);
+ if(g.call&&!g.modal){
+  const age=g.clock-g.call.start,t=age/g.call.duration;
+  if(t>=1){g.call=null;$('call').style.opacity='0';}
+  else{$('call').style.opacity=String(Math.min(1,t*12,(1-t)*6));$('call').style.transform='rotate(-7deg) scale('+(preferences.motion?(t<.15?mix(1.25,1,ease(t/.15)):1):1)+')';}
+ }else $('call').style.opacity='0';
+ const arc=preferences.mode==='arcade'&&g.phase==='playing'&&!g.modal;
+ $('pressure').style.opacity=arc?'1':'0';
+ if(arc){const remaining=clamp(1-(g.clock-g.pressureStart)/8,0,1);$('pressure-fill').style.transform='scaleX('+remaining+')';$('pressure-fill').style.background=remaining<.25?'#f16c60':'#ffcc68';$('pressure-label').textContent='KEEP TALKING · '+Math.ceil(remaining*8)+'s';}
+ else $('pressure-label').textContent='';
+ drawParticles(dt);updateHUD();
+}
+
+function frame(ts){const dt=Math.min(.04,Math.max(0,(ts-last)/1000||0));last=ts;if(!document.hidden){displayNow+=dt;update(dt);render(dt);}raf=requestAnimationFrame(frame);}
+function resize(){const r=root.getBoundingClientRect();if(!r.width||!r.height)return;const maxDpr=Math.sqrt(5000000/(r.width*r.height));const dpr=Math.max(1,Math.min(window.devicePixelRatio||1,3,maxDpr));canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(canvas.width/1600,0,0,canvas.height/900,0,0);size={w:r.width,h:r.height,dpr};sprites.resize();}
+function download(name,data,type='application/octet-stream'){
+ const blob=data instanceof Blob?data:new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function withExportArt(run){
+ if(SpriteAssets.profile!=='web')return run(SpriteAssets,BACKGROUND);
+ if(exportBusy)return;exportBusy=true;
+ const button=$('export-project'),label=button.textContent;button.textContent='PREPARING YOUR DOWNLOAD…';
+ const dataURL=async url=>{
+  if(url.startsWith('data:'))return url;
+  const response=await fetch(new URL(url,document.baseURI));if(!response.ok)throw new Error('Artwork could not load. Please try again.');
+  const bytes=new Uint8Array(await response.arrayBuffer());let binary='';
+  for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
+  return 'data:'+(/\.webp(?:$|\?)/.test(url)?'image/webp':'image/png')+';base64,'+btoa(binary);
+ };
+ const embedded={...SpriteAssets,profile:'hq',atlases:{},backgrounds:[]},entries=Object.entries(SpriteAssets.atlases);let cursor=0;
+ const worker=async()=>{while(cursor<entries.length){const [name,atlas]=entries[cursor++];embedded.atlases[name]={...atlas,data:await dataURL(atlas.data)};}};
+ return Promise.all(Array.from({length:4},worker)).then(async()=>{
+  for(const bg of SpriteAssets.backgrounds||[])embedded.backgrounds.push({...bg,data:await dataURL(bg.data)});
+  const background=await dataURL(BACKGROUND);exportBusy=false;return run(embedded,background);
+ }).catch(e=>{$('pack-status').textContent='Download could not start: '+e.message;}).finally(()=>{exportBusy=false;button.textContent=label;});
+}
+function requestProjectExport(){return withExportArt((art,background)=>exportProject(art,background));}
+function exportHTML(){return withExportArt((art,background)=>download('Grammar-Slam.html',standaloneHTML(art,background),'text/html;charset=utf-8'));}
+function standaloneHTML(art=SpriteAssets,background=BACKGROUND){
+ const extra='html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b101d;display:grid;place-items:center}#gs{max-width:calc(100dvh * 16 / 9);max-height:100dvh}';
+ const json=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+ let source=originalJS.replace('const DEFAULT_PACK='+json(DEFAULT_PACK)+';',()=> 'const DEFAULT_PACK='+json(packText)+';');
+ if(art!==SpriteAssets){
+  source=source.replace(createSpriteAssets.toString(),()=> 'function createSpriteAssets(){return '+json(art)+';}');
+  source=source.replace('const BACKGROUND='+json(BACKGROUND)+';',()=> 'const BACKGROUND='+json(background)+';');
+ }
+ return '<!doctype html>\n<html lang="en" data-grammar-slam="standalone"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Grammar Slam</title><style id="gs-style">'+originalCSS+'</style><style>'+extra+'</style><'+'/head><body>'+originalRoot+'<script id="gs-code">'+source+'<'+'/script><'+'/body><'+'/html>';
+}
+function crc32(a){let c=0xffffffff;for(const b of a){c^=b;for(let i=0;i<8;i++)c=c&1?0xedb88320^(c>>>1):c>>>1;}return (c^0xffffffff)>>>0;}
+function zipStore(files){
+ const encoder=new TextEncoder(),parts=[],centrals=[];let offset=0;
+ const put16=(view,i,n)=>view.setUint16(i,n,true),put32=(view,i,n)=>view.setUint32(i,n>>>0,true);
+ for(const item of files){const name=encoder.encode(item.name),bytes=typeof item.data==='string'?encoder.encode(item.data):item.data,crc=crc32(bytes),header=new Uint8Array(30+name.length),h=new DataView(header.buffer);
+ put32(h,0,0x04034b50);put16(h,4,20);put16(h,6,0x800);put16(h,8,0);put16(h,10,0);put16(h,12,0x5d81);put32(h,14,crc);put32(h,18,bytes.length);put32(h,22,bytes.length);put16(h,26,name.length);put16(h,28,0);header.set(name,30);parts.push(header,bytes);
+ const central=new Uint8Array(46+name.length),c=new DataView(central.buffer);put32(c,0,0x02014b50);put16(c,4,20);put16(c,6,20);put16(c,8,0x800);put16(c,10,0);put16(c,12,0);put16(c,14,0x5d81);put32(c,16,crc);put32(c,20,bytes.length);put32(c,24,bytes.length);put16(c,28,name.length);put32(c,42,offset);central.set(name,46);centrals.push(central);offset+=header.length+bytes.length;
+ }
+ const centralSize=centrals.reduce((n,a)=>n+a.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);put32(e,0,0x06054b50);put16(e,8,files.length);put16(e,10,files.length);put32(e,12,centralSize);put32(e,16,offset);return new Blob([...parts,...centrals,end],{type:'application/zip'});
+}
+function svgFile(content,width,height){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'+InkArt.defs()+content+'</svg>';}
+function exportProject(art=SpriteAssets,background=BACKGROUND){
+ if(exportBusy)return;exportBusy=true;
+ const btn=$('export-project'),label=btn.textContent;btn.textContent='PACKING THE PUNCHES…';
+ try{
+  const decode=data=>{const binary=atob(data.split(',')[1]),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return bytes;};
+  const json=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+  let appSource='('+GrammarSlamApp.toString()+')();\n';
+  for(const [name,value,token] of [['COMBAT',COMBAT,'__COMBAT_JSON__'],['DEFAULT_PACK',DEFAULT_PACK,'__PACK_JSON__'],['BACKGROUND',BACKGROUND,'__BG_JSON__'],['README',README,'__README_JSON__']]){
+   appSource=appSource.replace('const '+name+'='+json(value)+';',()=> 'const '+name+'='+token+';');
+  }
+  let exportReadme=README;
+  if(art.profile==='hq'){
+   exportReadme=exportReadme.replace(/ART QUALITY[\s\S]*?EDIT THE SENTENCES/,'ART QUALITY\nThis runtime export includes the full-resolution lossless WebP artwork.\nGet the full project download for the original PNG masters as well.\nExact atlas dimensions and first-person frame crops are in\nsrc/sprite-metadata.json.\n\nEDIT THE SENTENCES');
+   exportReadme=exportReadme.replace('assets/sprites/*.png','assets/sprites/*.webp');
+  }
+  const bgExt=background.startsWith('data:image/webp')?'webp':'png';
+  const files=[
+   {name:'Grammar-Slam/index.html',data:standaloneHTML(art,background)},
+   {name:'Grammar-Slam/sentences.txt',data:packText},
+   {name:'Grammar-Slam/combat.json',data:JSON.stringify(COMBAT,null,2)},
+   {name:'Grammar-Slam/README.txt',data:exportReadme},
+   {name:'Grammar-Slam/build.py',data:art.buildScript},
+   {name:'Grammar-Slam/assets/inkside-alley.'+bgExt,data:decode(background)},
+   {name:'Grammar-Slam/assets/sprites/generation-prompts.txt',data:art.prompts},
+   {name:'Grammar-Slam/src/core.js',data:createGrammarCore.toString()+'\nconst GrammarCore=createGrammarCore();\n'},
+   {name:'Grammar-Slam/src/boxing-controls.js',data:createBoxingControls.toString()+'\n'},
+   {name:'Grammar-Slam/src/enemy-ai.js',data:createEnemyDirector.toString()+'\n'},
+   {name:'Grammar-Slam/src/fight-camera.js',data:createFightCamera.toString()+'\n'},
+   {name:'Grammar-Slam/src/background-art.js',data:createInkArt.toString()+'\nconst InkArt=createInkArt();\n'},
+   {name:'Grammar-Slam/src/sprite-renderer.js',data:createSpriteRenderer.toString()+'\n'},
+   {name:'Grammar-Slam/src/game.js',data:appSource},
+   {name:'Grammar-Slam/src/style.css',data:originalCSS},
+   {name:'Grammar-Slam/src/ui.html',data:originalRoot}
+  ];
+  const meta={version:art.version,frames:art.frameNames,atlases:{}},buildMeta={};
+  for(const [name,a] of Object.entries(art.atlases)){
+   const ext=a.data.startsWith('data:image/webp')?'webp':'png';
+   files.push({name:'Grammar-Slam/assets/sprites/'+name+'.'+ext,data:decode(a.data)});
+   meta.atlases[name]={width:a.width,height:a.height,columns:a.columns,rows:a.rows,frameCrop:a.frameCrop};
+   buildMeta[name]={width:a.width,height:a.height,columns:a.columns,rows:a.rows,file:name+'.'+ext,frameCrop:a.frameCrop};
+  }
+  files.push({name:'Grammar-Slam/src/sprite-metadata.json',data:JSON.stringify(buildMeta,null,2)});
+  files.push({name:'Grammar-Slam/assets/sprites/frames.json',data:JSON.stringify(meta,null,2)});
+  for(const bg of art.backgrounds||[]){const ext=bg.data.startsWith('data:image/webp')?'webp':'png';files.push({name:'Grammar-Slam/assets/'+bg.name+'.'+ext,data:decode(bg.data)});}
+  download('Grammar-Slam.zip',zipStore(files));
+  $('pack-status').textContent='Project exported. Unzip, then open Grammar-Slam/index.html.';
+ }catch(e){$('pack-status').textContent='Download could not start: '+e.message+'. Try the single HTML file.';}
+ finally{exportBusy=false;btn.textContent=label;}
+}
+
+async function importPack(file){
+ if(!file)return;if(file.size>200000){$('pack-status').textContent='Use a sentence pack smaller than 200 KB.';return;}
+ try{const text=await file.text(),parsed=GrammarCore.parsePack(text);packText=text;templates=parsed;$('pack-count').textContent=templates.length;$('pack-status').textContent='Loaded '+templates.length+' sentences. Close this panel, then start a fresh run.';g.returnModal='home';g.phase='home';g.action=null;g.lines=[];g.particles=[];enemy.stop();g.enemyAttack=null;g.enemyContact=null;g.guardUntil=0;world(0,0);showUI(false);say('Loaded '+templates.length+' sentences. A fresh run is ready.');}catch(e){$('pack-status').textContent=e.message;}finally{$('import').value='';}
+}
+$('start').addEventListener('click',startRun);$('menu-btn').addEventListener('click',pause);$('resume').addEventListener('click',resume);$('home-help').addEventListener('click',openHelp);$('pause-help').addEventListener('click',openHelp);
+['home-source','pause-source','results-source'].forEach(id=>$(id).addEventListener('click',openSource));
+['help-close','help-ready','source-close'].forEach(id=>$(id).addEventListener('click',closeSubmenu));
+['home-return','results-home'].forEach(id=>$(id).addEventListener('click',home));
+$('next').addEventListener('click',nextFight);
+['sound','home-sound'].forEach(id=>$(id).addEventListener('click',()=>{preferences.sound=!preferences.sound;if(preferences.sound)AudioEngine.unlock();saveSettings();}));
+$('motion').addEventListener('click',()=>{preferences.motion=!preferences.motion;g.shake=0;saveSettings();});
+let tiltEnabled=false,tiltListening=false;
+const tiltButtons=[$('tilt'),$('home-tilt')];
+function setTiltLabels(text){tiltButtons.forEach(b=>{b.textContent=text;b.setAttribute('aria-pressed',String(tiltEnabled));});}
+async function toggleTilt(){
+ if(tiltEnabled){tiltEnabled=false;camera.useMouse();setTiltLabels('ENABLE TILT');return;}
+ const Orientation=window.DeviceOrientationEvent;
+ if(!Orientation){setTiltLabels('TILT UNAVAILABLE');return;}
+ try{
+  if(typeof Orientation.requestPermission==='function'){
+   const permission=await Orientation.requestPermission();
+   if(permission!=='granted'){setTiltLabels('TILT NOT ALLOWED');return;}
+  }
+  tiltEnabled=true;camera.calibrate();setTiltLabels('TILT ON');
+  if(!tiltListening){tiltListening=true;window.addEventListener('deviceorientation',e=>{
+   if(tiltEnabled&&preferences.motion&&!g.paused)camera.orientation(e.beta,e.gamma,Number(screen.orientation?.angle??window.orientation??0));
+  });}
+ }catch(e){setTiltLabels('TILT NEEDS HTTPS');}
+}
+tiltButtons.forEach(b=>{b.hidden=!window.DeviceOrientationEvent;b.addEventListener('click',toggleTilt);});
+root.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const r=root.getBoundingClientRect();camera.pointer((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);});
+root.addEventListener('pointerleave',()=>camera.leave());
+screen.orientation?.addEventListener?.('change',()=>camera.calibrate());
+window.addEventListener('orientationchange',()=>camera.calibrate());
+$('mode').addEventListener('click',()=>{preferences.mode=preferences.mode==='street'?'arcade':'street';g.pressureStart=g.clock;saveSettings();});
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await root.requestFullscreen();if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{});}}catch(e){$('mode-description').textContent='Fullscreen is unavailable in this viewer. The downloaded HTML supports your browser’s fullscreen controls.';}});
+$('export-project').addEventListener('click',requestProjectExport);$('export-pack').addEventListener('click',()=>download('sentences.txt',packText,'text/plain;charset=utf-8'));$('export-html').addEventListener('click',exportHTML);
+$('import').addEventListener('change',e=>importPack(e.target.files[0]));
+$('reset-pack').addEventListener('click',()=>{packText=DEFAULT_PACK;templates=GrammarCore.parsePack(packText);g.returnModal='home';g.phase='home';g.action=null;g.lines=[];g.particles=[];enemy.stop();g.enemyAttack=null;g.enemyContact=null;g.guardUntil=0;world(0,0);showUI(false);$('pack-count').textContent=templates.length;$('pack-status').textContent='Original pack restored. Close this panel and start a new run.';});
+['left','right'].forEach(side=>{
+ const button=$(side);
+ button.addEventListener('pointerdown',e=>{
+  if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();
+  try{button.setPointerCapture(e.pointerId);}catch(err){}
+  controls.press(side,'pointer:'+e.pointerId);
+ });
+ button.addEventListener('pointerup',e=>{e.preventDefault();controls.release('pointer:'+e.pointerId);});
+ button.addEventListener('pointercancel',e=>controls.release('pointer:'+e.pointerId,true));
+ button.addEventListener('lostpointercapture',e=>controls.release('pointer:'+e.pointerId,true));
+ // Keyboard/assistive activation is a single punch; physical pointer clicks were handled above.
+ button.addEventListener('click',e=>{if(e.detail===0)input(side);});
+});
+document.addEventListener('keydown',e=>{
+ const tag=e.target?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
+ if(e.key==='Escape'){e.preventDefault();if(g.modal==='help'||g.modal==='source')closeSubmenu();else if(g.modal==='pause')resume();else pause();return;}
+ if(e.key==='Tab'&&g.modal){const list=Array.from($(g.modal).querySelectorAll('button,input')).filter(x=>!x.disabled&&!x.hidden);if(list.length){let i=list.indexOf(document.activeElement),next=e.shiftKey?i-1:i+1;if(next<0)next=list.length-1;if(next>=list.length)next=0;e.preventDefault();list[next].focus();}return;}
+ if(e.key===' '||e.code==='Space'){if(!g.modal){e.preventDefault();if(!e.repeat)controls.press('block','key:space');}return;}
+ if(e.repeat)return;
+ const left=e.key==='ArrowLeft'||e.key.toLowerCase()==='a',right=e.key==='ArrowRight'||e.key.toLowerCase()==='d';
+ if(left||right){e.preventDefault();controls.press(left?'left':'right','key:'+e.key.toLowerCase());return;}
+ if(e.key==='Enter'&&!(tag==='button')){if(g.modal==='home'){e.preventDefault();startRun();}else if(g.modal==='results'){e.preventDefault();nextFight();}}
+});
+document.addEventListener('keyup',e=>{if(e.key===' '||e.code==='Space'){controls.release('key:space');if(!g.modal)e.preventDefault();return;}const key=e.key.toLowerCase();if(['arrowleft','arrowright','a','d'].includes(key)){e.preventDefault();controls.release('key:'+key);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){controls.clear();pause();}else last=performance.now();});window.addEventListener('blur',()=>{controls.clear();pause();});window.addEventListener('resize',resize);
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(root);
+window.GrammarSlam={core:GrammarCore,snapshot:()=>({phase:g.phase,modal:g.modal,bout:g.round+1,round:g.lineIndex+1,rounds:3,opponents:opponents.length,attack:g.op?.attack||'punch',cachedSpriteSheets:sprites.cachedSheets,damageState:['fresh','bruised','battered'][g.lineIndex]||'fresh',completedRounds:g.roundsCompleted,word:g.line?.index,selected:g.line?.words[g.line.index]?.text,hp:g.hp,score:g.score,combo:g.combo,sentences:templates.length,mode:preferences.mode,spriteReady:sprites.ready,spriteError:sprites.error,spriteFrames:sprites.frames,queued:g.queue.length,guarding:!!g.guarding||g.clock<=g.guardUntil,blocks:g.blocks,damageTaken:g.damageTaken,enemy:enemy.snapshot(),camera:camera.frame,action:g.action?.kind||null,controls:controls.snapshot()}),exportProject:requestProjectExport,exportHTML,version:'1.9.0'};
+syncPreferences();home();resize();raf=requestAnimationFrame(frame);
+if(document.documentElement.dataset.grammarSlam==='standalone'&&/^https?:$/.test(location.protocol)){fetch('./sentences.txt',{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(text=>{if(g.phase!=='home')return;const parsed=GrammarCore.parsePack(text);packText=text;templates=parsed;$('pack-count').textContent=templates.length;}).catch(()=>{});}
+})();
+</script></body></html>
